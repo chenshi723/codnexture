@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🎁 免费领取内测激活码（QQ 群 552933101）/ Claim Free Beta Code
+    url: https://github.com/chenshi723/codnexture#安装与选包
+    about: 内测激活码完全免费，请加 QQ 群 552933101 领取，请勿在 Issues 中申请激活码。Free beta activation codes are issued in QQ Group 552933101 — please do not open an Issue for codes.
+  - name: 🛡️ 安全与隐私漏洞保密报告 / Security Vulnerability Report
+    url: https://github.com/chenshi723/codnexture/security/advisories/new
+    about: 安全漏洞请通过 GitHub Security Advisories 保密提交，勿公开发布。Please report security issues confidentially via Security Advisories.
+  - name: 📖 使用说明、隐私架构与常见问题 / Docs, Privacy & FAQ
+    url: https://github.com/chenshi723/codnexture/blob/main/README.md
+    about: 下载选包指南、自动更新说明、隐私边界与常见问题解答。APK selection, auto-update, privacy boundaries, and FAQ.

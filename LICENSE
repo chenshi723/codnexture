@@ -1,0 +1,54 @@
+Codnexture (ha.chi.codnexture) — Proprietary License & Third-Party Notices
+Copyright (c) 2026 chenshi723. All rights reserved.
+
+1. Proprietary Distribution (All Rights Reserved)
+   Codnexture (package ID: ha.chi.codnexture), including its closed-source
+   application binaries, native interface, gateway, branding, visual assets,
+   and official release packages authored or maintained by chenshi723, is
+   proprietary software with all rights reserved.
+
+   Official binaries are distributed exclusively through:
+     https://github.com/chenshi723/codnexture/releases
+   and verified in-app updates signed by the official release certificate.
+
+   You are granted a limited, non-exclusive, revocable, personal right to
+   download and run official unmodified Codnexture releases on your own
+   Android devices for personal or evaluation use during closed beta.
+
+   Except as expressly permitted by applicable open-source licenses for
+   specific third-party components listed below, you may NOT:
+     - redistribute, mirror, repackage, re-sign, sell, rent, or resell
+       Codnexture binaries or activation codes;
+     - reverse engineer, decompile, disassemble, or modify the proprietary
+       Codnexture application or its integrity/activation mechanisms;
+     - remove or alter copyright, branding, or attribution notices.
+
+2. Third-Party Open-Source Components & Attributions
+   Codnexture integrates or downloads independent open-source software
+   components, each governed strictly by its own respective license:
+     - OpenAI Codex CLI (codex / codex-app-server), licensed under the
+       Apache License, Version 2.0, built for Android 16KB page alignment
+       using the public Apache-2.0 patches and build scripts at:
+       https://github.com/chenshi723/codex-android-16k
+     - Shared open-source baseline heritage and Apache-2.0 components
+       originating from https://github.com/chenshi723/hachineo and its
+       upstream Apache-2.0 projects.
+     - Termux modular Linux toolchain packages (MIT / BSD / Apache-2.0 /
+       GPL / LGPL per upstream package metadata from https://termux.dev).
+     - AndroidX libraries (Apache-2.0), Shizuku API (Apache-2.0),
+       Mozilla pdf.js (Apache-2.0), Eruda (MIT), GNU C Library dynamic
+       loader (LGPL-2.1-or-later), and 7-Zip (LGPL-2.1-or-later / BSD).
+
+   Nothing in Section 1 restricts your rights under the applicable
+   open-source licenses of these third-party components.
+
+3. Independent Project Notice
+   Codnexture is an independent third-party project and is not affiliated
+   with, endorsed by, or sponsored by OpenAI.
+
+4. Disclaimer of Warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
