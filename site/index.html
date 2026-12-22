@@ -40,7 +40,7 @@
   --bg-control-hover: #E1DDD2;
   --bg-darkroom: #0E1015;
   --bg-darkroom-panel: #151821;
-  --nav-glass: rgba(244, 242, 236, 0.84);
+  --nav-glass: rgba(244, 242, 236, 0.96);
 
   --ink-1: #121211;
   --ink-2: #474540;
@@ -70,11 +70,11 @@
   --icon-well-bg: #DCE2EA;
   --icon-rim: rgba(18, 18, 17, 0.21);
 
-  /* Machined Catchlights & Dual-Layer Shadows */
+  /* Machined Catchlights & Fast Dual-Layer Shadows */
   --catchlight: inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --shadow-slab: 0 1px 2px rgba(18, 18, 17, 0.045), 0 12px 32px -12px rgba(18, 18, 17, 0.085);
+  --shadow-slab: 0 1px 2px rgba(18, 18, 17, 0.045), 0 8px 20px -10px rgba(18, 18, 17, 0.08);
   --shadow-soft: 0 1px 2px rgba(18, 18, 17, 0.06), 0 4px 12px -4px rgba(18, 18, 17, 0.07);
-  --shadow-hardware: 0 2px 4px rgba(18, 18, 17, 0.08), 0 24px 58px -16px rgba(18, 18, 17, 0.22), 0 44px 88px -28px rgba(18, 18, 17, 0.14);
+  --shadow-hardware: 0 2px 6px rgba(18, 18, 17, 0.08), 0 14px 28px -10px rgba(18, 18, 17, 0.18);
   --focus-ring: #121211;
   --header-h: 56px;
 }
@@ -90,7 +90,7 @@ html[data-theme="dark"] {
   --bg-control-hover: #232834;
   --bg-darkroom: #050608;
   --bg-darkroom-panel: #0E1117;
-  --nav-glass: rgba(9, 10, 13, 0.84);
+  --nav-glass: rgba(9, 10, 13, 0.95);
 
   --ink-1: #F2EFE9;
   --ink-2: #A4A19B;
@@ -119,9 +119,9 @@ html[data-theme="dark"] {
   --icon-rim: rgba(255, 255, 255, 0.15);
 
   --catchlight: inset 0 1px 0 rgba(255, 255, 255, 0.105);
-  --shadow-slab: 0 1px 2px rgba(0, 0, 0, 0.45), 0 16px 40px -14px rgba(0, 0, 0, 0.65);
+  --shadow-slab: 0 1px 2px rgba(0, 0, 0, 0.42), 0 10px 24px -12px rgba(0, 0, 0, 0.56);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.45), 0 6px 14px -4px rgba(0, 0, 0, 0.55);
-  --shadow-hardware: 0 4px 10px rgba(0, 0, 0, 0.55), 0 36px 84px -18px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-hardware: 0 4px 10px rgba(0, 0, 0, 0.48), 0 16px 32px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.07);
   --focus-ring: #F2EFE9;
 }
 
@@ -171,23 +171,6 @@ img, svg { display: block; max-width: 100%; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums lining-nums; }
-
-/* Micro-Grain Film Overlay (Module 2 — Zero CDN) */
-.material-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9990;
-  opacity: 0.018;
-  mix-blend-mode: multiply;
-  background-repeat: repeat;
-  background-size: 200px 200px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-html[data-theme="dark"] .material-grain {
-  opacity: 0.024;
-  mix-blend-mode: overlay;
-}
 
 /* Micro-Icon Sprite System (Module 1 — Zero Emojis) */
 .ico-sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
@@ -303,8 +286,6 @@ html[lang="en"] .sec-h2 { line-height: 1.08; }
   height: var(--header-h);
   z-index: 100;
   background: var(--nav-glass);
-  backdrop-filter: blur(20px) saturate(1.35);
-  -webkit-backdrop-filter: blur(20px) saturate(1.35);
   border-bottom: 1px solid transparent;
   transition: border-color 0.22s var(--ease-expo);
 }
@@ -490,11 +471,6 @@ html[lang="en"] .sec-h2 { line-height: 1.08; }
   background: var(--ok);
   box-shadow: 0 0 0 3px var(--ok-wash);
   flex-shrink: 0;
-  animation: ledPulse 2.8s ease-in-out infinite;
-}
-@keyframes ledPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.62; transform: scale(0.92); }
 }
 
 .hero-h1 {
@@ -673,8 +649,6 @@ html[lang="en"] .hero-h1 {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(76% 72% at 50% 48%, #000 30%, rgba(0, 0, 0, 0.44) 66%, transparent 98%);
-  mask-image: radial-gradient(76% 72% at 50% 48%, #000 30%, rgba(0, 0, 0, 0.44) 66%, transparent 98%);
 }
 #studio-contour-canvas { width: 100%; height: 100%; display: block; }
 .studio-shell-wrap { position: relative; z-index: 2; }
@@ -808,8 +782,7 @@ html[data-theme="dark"] .hw-screen[data-skin="zhuyue"] {
   min-width: 0;
 }
 .island-vector { width: 14px; height: 14px; flex-shrink: 0; }
-.island-spin { transform-origin: 8px 8px; animation: islandSpin 2.4s linear infinite; }
-@keyframes islandSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.island-spin { transform-origin: 8px 8px; }
 .island-caption {
   font-size: 10.5px;
   font-weight: 540;
@@ -833,19 +806,6 @@ html[data-theme="dark"] .hw-screen[data-skin="zhuyue"] {
   height: 100%;
   border-radius: 999px;
   transition: width 0.5s var(--ease-expo), background 0.3s var(--ease-expo);
-  overflow: hidden;
-}
-.island-progress-fill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
-  transform: translateX(-100%);
-  animation: islandSheen 2.4s ease-in-out infinite;
-}
-@keyframes islandSheen {
-  0% { transform: translateX(-100%); }
-  65%, 100% { transform: translateX(130%); }
 }
 
 /* Mobile Flagship Phone In-Device Switcher */
@@ -1166,9 +1126,8 @@ html[data-theme="dark"] .hw-screen[data-skin="zhuyue"] .ws-send-btn { color: #0B
 .t-green { color: #4FD89B; } .t-amber { color: #F0B65A; } .t-violet { color: #B49FFF; }
 .t-cursor {
   display: inline-block; width: 5.5px; height: 10.5px; vertical-align: -1px;
-  background: #67D4FF; animation: curBlink 1.15s steps(1) infinite;
+  background: #67D4FF;
 }
-@keyframes curBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
 
 .term-extrakeys {
   display: grid;
@@ -1999,8 +1958,6 @@ html[data-theme="dark"] .diff-pill[aria-pressed="true"] .diff-switch-track {
   gap: 24px;
   padding: 13px 0;
   background: var(--nav-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--hairline-strong);
   align-items: center;
 }
@@ -2212,19 +2169,14 @@ html[data-theme="dark"] .darkroom-chamber {
   border: 1px solid var(--dr-rule);
   background: var(--dr-surface);
   padding: 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 48px -20px rgba(0, 0, 0, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px -12px rgba(0, 0, 0, 0.56);
 }
 .cutaway-svg { display: block; width: 100%; height: auto; }
 .cutaway-desktop { display: block; }
 .cutaway-mobile { display: none; }
 
-@keyframes conductorFlow {
-  from { stroke-dashoffset: 24; }
-  to { stroke-dashoffset: 0; }
-}
 .conductor-active {
-  stroke-dasharray: 5 7;
-  animation: conductorFlow 1.35s linear infinite;
+  stroke-dasharray: 5 6;
 }
 
 /* Dynamic Telemetry Readout Band */
@@ -3150,18 +3102,11 @@ html[data-theme="dark"] .darkroom-chamber {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .live-led, .island-spin, .island-progress-fill::after, .t-cursor, .conductor-active {
-    animation: none !important;
-  }
-  .optical-bead { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 </style>
 </head>
 <body>
-
-  <!-- Micro-Grain Tactile Film (Module 2 — Zero CDN) -->
-  <div class="material-grain" aria-hidden="true"></div>
 
   <!-- 17-Icon Geometric Micro-Icon Sprite (Module 1 — Zero Emojis) -->
   <svg class="ico-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -3276,7 +3221,7 @@ html[data-theme="dark"] .darkroom-chamber {
     <!-- ====================================================================
          BAND 1 · ASYMMETRIC 44% / 56% HERO HARDWARE GALLERY
          ==================================================================== -->
-    <section class="hero-band">
+    <section class="hero-band" id="hero-band">
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
@@ -3965,7 +3910,7 @@ html[data-theme="dark"] .darkroom-chamber {
     var useEl = document.querySelector('#theme-ico use');
     if (useEl) useEl.setAttribute('href', dk ? '#ico-sun' : '#ico-moon');
     document.getElementById('theme-lbl').textContent = dk ? tr('nav.themeLight') : tr('nav.themeDark');
-    if (reducedMotion) drawContour();
+    drawContour();
   }
 
   /* Update static data-t elements + meta */
@@ -4001,31 +3946,28 @@ html[data-theme="dark"] .darkroom-chamber {
   }
 
   /* ========================================================================
-     BAND 1 · HARDWARE STAGE + CONFINED OPTICAL CONTOUR CANVAS
+     BAND 1 · HARDWARE STAGE + STATIC ON-DEMAND OPTICAL CONTOUR CANVAS
      ======================================================================== */
   var contourCanvas = document.getElementById('studio-contour-canvas');
   var contourCtx = contourCanvas && contourCanvas.getContext ? contourCanvas.getContext('2d') : null;
-  var contourPhase = 0;
-  var contourPtr = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+  var contourW = 0;
+  var contourH = 0;
 
   function resizeContour() {
     if (!contourCanvas || !contourCtx) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var r = contourCanvas.parentElement.getBoundingClientRect();
-    contourCanvas.width = Math.max(1, Math.floor(r.width * dpr));
-    contourCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+    contourW = r.width;
+    contourH = r.height;
+    contourCanvas.width = Math.max(1, Math.floor(contourW * dpr));
+    contourCanvas.height = Math.max(1, Math.floor(contourH * dpr));
     contourCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function drawContour() {
-    if (!contourCanvas || !contourCtx) return;
-    var r = contourCanvas.parentElement.getBoundingClientRect();
-    var w = r.width, h = r.height;
-    if (w <= 0 || h <= 0) return;
+    if (!contourCanvas || !contourCtx || contourW <= 0 || contourH <= 0) return;
+    var w = contourW, h = contourH;
     contourCtx.clearRect(0, 0, w, h);
-
-    contourPtr.x += (contourPtr.tx - contourPtr.x) * 0.04;
-    contourPtr.y += (contourPtr.ty - contourPtr.y) * 0.04;
 
     var dk = state.theme === 'dark';
     var sm = SKIN_META[state.skin] || SKIN_META.shise;
@@ -4034,33 +3976,28 @@ html[data-theme="dark"] .darkroom-chamber {
       ? (dk ? [89, 192, 255] : [10, 102, 163])
       : (dk ? [167, 146, 255] : [82, 56, 200]);
 
-    /* Calm concentric optical iso-contours behind hardware chassis */
-    var cx = w * (0.5 + (contourPtr.x - 0.5) * 0.035);
-    var cy = h * (0.46 + (contourPtr.y - 0.5) * 0.035);
+    /* Calm concentric optical iso-contours behind hardware chassis (drawn on-demand only) */
+    var cx = w * 0.5;
+    var cy = h * 0.46;
     var rings = 7;
     for (var i = 0; i < rings; i++) {
       var t = i / (rings - 1);
-      var rx = w * (0.18 + t * 0.34);
-      var ry = h * (0.18 + t * 0.34);
-      var alpha = (dk ? 0.16 : 0.145) * (1 - t * 0.54);
+      var rx = w * (0.18 + t * 0.30);
+      var ry = h * (0.18 + t * 0.30);
+      var alpha = (dk ? 0.145 : 0.13) * (1 - t * 0.72);
       var col = i % 2 === 0 ? skinCol : secCol;
       contourCtx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha.toFixed(3) + ')';
       contourCtx.lineWidth = 0.85;
       contourCtx.beginPath();
-      for (var s = 0; s <= 84; s++) {
-        var a = (s / 84) * Math.PI * 2;
-        var warp = 1 + 0.032 * Math.sin(a * 3 + contourPhase + i * 0.55) + 0.018 * Math.cos(a * 2 - contourPhase * 0.7);
+      for (var s = 0; s <= 72; s++) {
+        var a = (s / 72) * Math.PI * 2;
+        var warp = 1 + 0.032 * Math.sin(a * 3 + i * 0.55) + 0.018 * Math.cos(a * 2);
         var px = cx + Math.cos(a) * rx * warp;
         var py = cy + Math.sin(a) * ry * warp;
         if (s === 0) contourCtx.moveTo(px, py); else contourCtx.lineTo(px, py);
       }
       contourCtx.closePath();
       contourCtx.stroke();
-    }
-
-    if (!reducedMotion) {
-      contourPhase += 0.0042;
-      requestAnimationFrame(drawContour);
     }
   }
 
@@ -4588,10 +4525,6 @@ html[data-theme="dark"] .darkroom-chamber {
           '<pattern id="wall-hatch-d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
             '<line x1="0" y1="0" x2="0" y2="6" stroke="' + cRule + '" stroke-width="1.2"/>' +
           '</pattern>' +
-          '<filter id="bead-glow-d" x="-80%" y="-80%" width="260%" height="260%">' +
-            '<feGaussianBlur stdDeviation="2.6" result="b"/>' +
-            '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
-          '</filter>' +
         '</defs>' +
 
         '<rect x="14" y="14" width="552" height="292" rx="14" fill="' + cZoneBg + '" stroke="' + cRule + '" stroke-width="1"/>' +
@@ -4624,7 +4557,8 @@ html[data-theme="dark"] .darkroom-chamber {
 
         '<line x1="234" y1="164" x2="328" y2="164" stroke="' + cLocal + '" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round"/>' +
         '<line x1="234" y1="164" x2="328" y2="164" stroke="' + cLocal + '" stroke-width="1.6" class="conductor-active"/>' +
-        '<circle r="3.2" fill="' + cLocal + '" filter="url(#bead-glow-d)" class="optical-bead"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 234 164 L 328 164"/></circle>' +
+        '<circle cx="281" cy="164" r="6.5" fill="' + cLocal + '" fill-opacity="0.20"/>' +
+        '<circle cx="281" cy="164" r="3" fill="' + cLocal + '"/>' +
         '<rect x="238" y="126" width="86" height="21" rx="5" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
         '<text x="281" y="139.5" text-anchor="middle" fill="' + cInk + '" font-family="var(--font-mono)" font-size="8.8" font-weight="600">' + esc(hop1) + '</text>' +
         '<text x="281" y="183" text-anchor="middle" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8">LOCAL IPC</text>' +
@@ -4632,7 +4566,8 @@ html[data-theme="dark"] .darkroom-chamber {
         (isDirect
           ? '<line x1="552" y1="107" x2="716" y2="107" stroke="' + cDirect + '" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round"/>' +
             '<line x1="552" y1="107" x2="716" y2="107" stroke="' + cDirect + '" stroke-width="1.8" class="conductor-active"/>' +
-            '<circle r="3.5" fill="' + cDirect + '" filter="url(#bead-glow-d)" class="optical-bead"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 552 107 L 716 107"/></circle>' +
+            '<circle cx="660" cy="107" r="7" fill="' + cDirect + '" fill-opacity="0.20"/>' +
+            '<circle cx="660" cy="107" r="3.2" fill="' + cDirect + '"/>' +
             '<rect x="614" y="68" width="92" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cDirect + '" stroke-width="1.1"/>' +
             '<text x="660" y="81.8" text-anchor="middle" fill="' + cDirect + '" font-family="var(--font-mono)" font-size="8.8" font-weight="700">' + esc(zh ? f.gateTopZh : f.gateTopEn) + '</text>' +
             '<text x="660" y="126" text-anchor="middle" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.4">' + esc(zh ? f.subTopZh : f.subTopEn) + '</text>'
@@ -4650,7 +4585,8 @@ html[data-theme="dark"] .darkroom-chamber {
             '<circle cx="640" cy="221" r="3.4" fill="' + cLocal + '" stroke="' + cCanvas + '" stroke-width="1"/>' +
             '<circle cx="680" cy="221" r="3.4" fill="' + cLocal + '" stroke="' + cCanvas + '" stroke-width="1"/>' +
             '<rect x="652" y="217.5" width="16" height="7" rx="3.5" fill="' + cLocal + '"/>' +
-            '<circle r="3.5" fill="' + cLocal + '" filter="url(#bead-glow-d)" class="optical-bead"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 552 221 L 716 221"/></circle>' +
+            '<circle cx="618" cy="221" r="7" fill="' + cLocal + '" fill-opacity="0.20"/>' +
+            '<circle cx="618" cy="221" r="3.2" fill="' + cLocal + '"/>' +
             '<rect x="612" y="181" width="96" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cLocal + '" stroke-width="1.1"/>' +
             '<text x="660" y="194.8" text-anchor="middle" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.6" font-weight="700">' + esc(zh ? f.gateBotZh : f.gateBotEn) + '</text>' +
             '<text x="660" y="242" text-anchor="middle" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.4">' + esc(zh ? f.subBotZh : f.subBotEn) + '</text>'
@@ -4737,7 +4673,8 @@ html[data-theme="dark"] .darkroom-chamber {
 
         '<line x1="180" y1="108" x2="180" y2="144" stroke="' + cLocal + '" stroke-opacity="0.28" stroke-width="3.2"/>' +
         '<line x1="180" y1="108" x2="180" y2="144" stroke="' + cLocal + '" stroke-width="1.6" class="conductor-active"/>' +
-        '<circle r="3" fill="' + cLocal + '" class="optical-bead"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 180 108 L 180 144"/></circle>' +
+        '<circle cx="180" cy="126" r="6" fill="' + cLocal + '" fill-opacity="0.20"/>' +
+        '<circle cx="180" cy="126" r="2.8" fill="' + cLocal + '"/>' +
         '<text x="168" y="129.5" text-anchor="end" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8">LOCAL IPC</text>' +
         '<rect x="192" y="116" width="128" height="20" rx="5" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
         '<text x="256" y="129.2" text-anchor="middle" fill="' + cInk + '" font-family="var(--font-mono)" font-size="8.6" font-weight="600">' + esc(hop1) + '</text>' +
@@ -4772,7 +4709,8 @@ html[data-theme="dark"] .darkroom-chamber {
         (isDirect
           ? '<line x1="96" y1="212" x2="96" y2="328" stroke="' + cDirect + '" stroke-opacity="0.24" stroke-width="3.6"/>' +
             '<line x1="96" y1="212" x2="96" y2="328" stroke="' + cDirect + '" stroke-width="1.7" class="conductor-active"/>' +
-            '<circle r="3.2" fill="' + cDirect + '" class="optical-bead"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 96 212 L 96 328"/></circle>' +
+            '<circle cx="96" cy="258" r="6.2" fill="' + cDirect + '" fill-opacity="0.20"/>' +
+            '<circle cx="96" cy="258" r="3" fill="' + cDirect + '"/>' +
             '<rect x="34" y="276" width="124" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cDirect + '" stroke-width="1.1"/>' +
             '<text x="96" y="289.8" text-anchor="middle" fill="' + cDirect + '" font-family="var(--font-mono)" font-size="8.6" font-weight="700">' + esc(zh ? '直连 TLS · 零中转' : 'TLS DIRECT') + '</text>'
           : '<line x1="96" y1="212" x2="96" y2="266" stroke="' + cDormant + '" stroke-width="1.2"/>' +
@@ -4787,7 +4725,8 @@ html[data-theme="dark"] .darkroom-chamber {
         (isBeta
           ? '<line x1="264" y1="212" x2="264" y2="328" stroke="' + cLocal + '" stroke-opacity="0.24" stroke-width="3.6"/>' +
             '<line x1="264" y1="212" x2="264" y2="328" stroke="' + cLocal + '" stroke-width="1.7" class="conductor-active"/>' +
-            '<circle r="3.2" fill="' + cLocal + '" class="optical-bead"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 264 212 L 264 328"/></circle>' +
+            '<circle cx="264" cy="258" r="6.2" fill="' + cLocal + '" fill-opacity="0.20"/>' +
+            '<circle cx="264" cy="258" r="3" fill="' + cLocal + '"/>' +
             '<rect x="202" y="276" width="124" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cLocal + '" stroke-width="1.1"/>' +
             '<text x="264" y="289.8" text-anchor="middle" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.6" font-weight="700">' + esc(zh ? '仅激活码 + 租约' : 'MINIMAL LEASE') + '</text>'
           : '<line x1="264" y1="212" x2="264" y2="264" stroke="' + cDanger + '" stroke-opacity="0.52" stroke-width="1.4"/>' +
@@ -5195,6 +5134,7 @@ html[data-theme="dark"] .darkroom-chamber {
   document.getElementById('btn-lang').addEventListener('click', function () {
     state.lang = state.lang === 'zh-CN' ? 'en' : 'zh-CN';
     renderAll();
+    refreshScrollMetrics();
   });
 
   /* Hero Focus & Dual Identity Plaques */
@@ -5203,7 +5143,7 @@ html[data-theme="dark"] .darkroom-chamber {
     if (!btn) return;
     state.stage = btn.getAttribute('data-stage');
     renderStage();
-    if (reducedMotion) drawContour();
+    drawContour();
   });
   attachRovingKeys(document.getElementById('stage-mode-seg'), '.studio-seg-btn');
 
@@ -5213,7 +5153,7 @@ html[data-theme="dark"] .darkroom-chamber {
     var target = btn.getAttribute('data-plaque');
     state.stage = (state.stage === target) ? 'both' : target;
     renderStage();
-    if (reducedMotion) drawContour();
+    drawContour();
   });
 
   /* Hero Live 4-Skin Switcher */
@@ -5223,7 +5163,7 @@ html[data-theme="dark"] .darkroom-chamber {
     state.skin = btn.getAttribute('data-skin');
     lsSet('hxc_skin', state.skin);
     renderStage();
-    if (reducedMotion) drawContour();
+    drawContour();
   });
   attachRovingKeys(document.getElementById('skin-dock'), '.skin-chip');
 
@@ -5251,16 +5191,6 @@ html[data-theme="dark"] .darkroom-chamber {
     }
   });
 
-  /* Subtle pointer parallax on contour backdrop */
-  var studioSec = document.getElementById('studio-section');
-  studioSec.addEventListener('pointermove', function (ev) {
-    var r = studioSec.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) {
-      contourPtr.tx = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
-      contourPtr.ty = Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height));
-    }
-  });
-
   /* Band 4 Configurator Tactile Switch Matrix */
   var swTracks = document.getElementById('switch-tracks');
   swTracks.addEventListener('click', function (ev) {
@@ -5272,6 +5202,7 @@ html[data-theme="dark"] .darkroom-chamber {
     state.sel[q] = val;
     renderSelectorTracks();
     renderSelectorOutput();
+    refreshScrollMetrics();
     var newlyFocused = swTracks.querySelector('.tactile-sw[data-q="' + q + '"][data-val="' + val + '"]');
     if (newlyFocused) newlyFocused.focus();
   });
@@ -5298,12 +5229,14 @@ html[data-theme="dark"] .darkroom-chamber {
     state.cmpCat = btn.getAttribute('data-cat');
     renderCompareTabs();
     renderCompareRows();
+    refreshScrollMetrics();
   });
   attachRovingKeys(cmpFilters, '.cmp-tab');
 
   document.getElementById('btn-diff-only').addEventListener('click', function () {
     state.cmpDiffOnly = !state.cmpDiffOnly;
     renderCompareRows();
+    refreshScrollMetrics();
   });
 
   /* Band 6 Privacy Cutaway */
@@ -5320,7 +5253,10 @@ html[data-theme="dark"] .darkroom-chamber {
 
   /* Band 7 Verifier Paste-Checker & Unified Controls */
   var pasteInput = document.getElementById('sha-paste-input');
-  pasteInput.addEventListener('input', evaluatePasteHash);
+  pasteInput.addEventListener('input', function () {
+    evaluatePasteHash();
+    refreshScrollMetrics();
+  });
 
   document.getElementById('btn-try-sample').addEventListener('click', function () {
     var samples = DATA.verifierSamples;
@@ -5328,12 +5264,14 @@ html[data-theme="dark"] .darkroom-chamber {
     state.sampleIdx = (state.sampleIdx + 1) % samples.length;
     pasteInput.value = s.hash;
     evaluatePasteHash();
+    refreshScrollMetrics();
     showToast(fmt(tr('toast.sampleLoaded'), { label: s.label[state.lang] }));
   });
 
   function clearPaste() {
     pasteInput.value = '';
     evaluatePasteHash();
+    refreshScrollMetrics();
     pasteInput.focus();
   }
   document.getElementById('btn-clear-paste').addEventListener('click', clearPaste);
@@ -5371,6 +5309,7 @@ html[data-theme="dark"] .darkroom-chamber {
       if (drawer) drawer.classList.toggle('open', open);
       var lbl = shaTog.querySelector('span');
       if (lbl) lbl.textContent = open ? (state.lang === 'zh-CN' ? '收起' : 'Collapse') : (state.lang === 'zh-CN' ? '展开' : 'Full');
+      setTimeout(refreshScrollMetrics, 260);
       return;
     }
 
@@ -5395,18 +5334,28 @@ html[data-theme="dark"] .darkroom-chamber {
 
   /* ========================================================================
      GPU-COMPOSITED MONOCHROME SCROLL PROGRESS HAIRLINE + SCROLLSPY
+     (Zero layout reads during scroll!)
      ======================================================================== */
   var headerEl = document.getElementById('site-header');
   var hairlineEl = document.getElementById('scroll-hairline');
   var scrollTicking = false;
+  var cachedMaxScroll = 1;
+  var headerScrolled = false;
+
+  function refreshScrollMetrics() {
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
 
   function updateScrollUi() {
     scrollTicking = false;
     var y = window.scrollY || window.pageYOffset || 0;
-    headerEl.classList.toggle('scrolled', y > 12);
+    var isScrolled = y > 12;
+    if (isScrolled !== headerScrolled) {
+      headerScrolled = isScrolled;
+      headerEl.classList.toggle('scrolled', isScrolled);
+    }
     if (!reducedMotion && hairlineEl) {
-      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      var prog = Math.max(0, Math.min(1, y / maxScroll));
+      var prog = Math.max(0, Math.min(1, y / cachedMaxScroll));
       hairlineEl.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
     }
   }
@@ -5447,8 +5396,9 @@ html[data-theme="dark"] .darkroom-chamber {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       resizeContour();
-      if (reducedMotion) drawContour();
+      drawContour();
       positionCmpInkbar();
+      refreshScrollMetrics();
     }, 100);
   });
 
@@ -5458,6 +5408,7 @@ html[data-theme="dark"] .darkroom-chamber {
   renderAll();
   resizeContour();
   drawContour();
+  refreshScrollMetrics();
   updateScrollUi();
 })();
 </script>
