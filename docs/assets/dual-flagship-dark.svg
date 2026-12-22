@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="424" viewBox="0 0 920 424" role="img" aria-label="HachiNeo and Codnexture Dual-Flagship Android AI Workstations Comparison">
+  <defs>
+    <linearGradient id="bg-dual-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="55%" stop-color="#121826"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="brand-dual-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow1-dual-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2-dual-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-dual-dark" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#7c8db5" opacity="0.14"/>
+    </pattern>
+    <clipPath id="clip-dual-dark">
+      <rect x="1" y="1" width="918" height="422" rx="18"/>
+    </clipPath>
+    <marker id="arr-dual-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green-dual-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-sec-dual-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7d90ab"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'MiSans', sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+</style>
+  </defs>
+
+  <g clip-path="url(#clip-dual-dark)">
+    <rect x="1" y="1" width="918" height="422" rx="18" fill="url(#bg-dual-dark)"/>
+    <rect x="1" y="1" width="918" height="422" rx="18" fill="url(#dots-dual-dark)"/>
+    <ellipse cx="140" cy="50" rx="280" ry="150" fill="url(#glow1-dual-dark)"/>
+    <ellipse cx="780" cy="379" rx="280" ry="150" fill="url(#glow2-dual-dark)"/>
+    <rect x="0" y="0" width="920" height="3.5" fill="url(#brand-dual-dark)"/>
+  </g>
+  <rect x="1" y="1" width="918" height="422" rx="18" fill="none" stroke="#28344b" stroke-width="1.2"/>
+
+  <rect x="28" y="24" width="266" height="24" rx="12" fill="#1c1933" stroke="#4c3b85" stroke-width="1"/>
+  <circle cx="42" cy="36" r="3.5" fill="#a78bfa"/>
+  <text x="53" y="39.8" class="mono" font-size="10.2" font-weight="700" letter-spacing="0.5" fill="#c4b5fd">DUAL FLAGSHIP MATRIX · v0.3.7</text>
+  <text x="892" y="39.8" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#7d90ab">COEXIST SIDE-BY-SIDE</text>
+
+  <text x="28" y="72" class="sans" font-size="19" font-weight="800" fill="#f1f5f9">HachiNeo × Codnexture 双旗舰分工与共享基座</text>
+  <text x="892" y="71" text-anchor="end" class="sans" font-size="12" font-weight="500" fill="#a7b7ce">Same 144Hz Native Core · Distinct AI Kernels</text>
+
+  <rect x="28" y="90" width="416" height="222" rx="14" fill="#151c2c" fill-opacity="0.90" stroke="#4c3b85" stroke-width="1.3"/>
+  <rect x="28" y="106" width="4" height="28" rx="2" fill="#a78bfa"/>
+  <text x="44" y="121" class="sans" font-size="16" font-weight="800" fill="#f1f5f9">HachiNeo</text>
+  <rect x="132" y="105" width="84" height="20" rx="6" fill="#1c1933" stroke="#4c3b85" stroke-width="0.9"/>
+  <text x="174" y="118.5" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#c4b5fd">ha.chi.neo</text>
+  <text x="428" y="119" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#c4b5fd">Freeware · Apache-2.0 Base</text>
+  <line x1="44" y1="138" x2="428" y2="138" stroke="#263248" stroke-width="1"/>
+
+  <rect x="44" y="148" width="384" height="34" rx="8" fill="#0b101b" stroke="#263248" stroke-width="0.9"/>
+  <text x="56" y="168.5" class="mono" font-size="10" font-weight="700" fill="#c4b5fd">ENGINE</text>
+  <text x="118" y="168.5" class="sans" font-size="11.2" font-weight="600" fill="#f1f5f9">Google Antigravity CLI (agy) · ACP JSON-RPC</text>
+
+  <rect x="44" y="188" width="384" height="34" rx="8" fill="#0b101b" stroke="#263248" stroke-width="0.9"/>
+  <text x="56" y="208.5" class="mono" font-size="10" font-weight="700" fill="#c4b5fd">AUTH</text>
+  <text x="118" y="208.5" class="sans" font-size="11.2" font-weight="600" fill="#f1f5f9">Google OAuth (Free–Ultra) · Gemini API / Custom</text>
+
+  <rect x="44" y="228" width="384" height="34" rx="8" fill="#0b101b" stroke="#263248" stroke-width="0.9"/>
+  <text x="56" y="248.5" class="mono" font-size="10" font-weight="700" fill="#c4b5fd">PROOFS</text>
+  <text x="118" y="248.5" class="sans" font-size="11.2" font-weight="600" fill="#f1f5f9">Lean 4.36.0 · 7 Models · 304 Public Theorems</text>
+
+  <rect x="44" y="268" width="384" height="32" rx="8" fill="#1c1933" stroke="#4c3b85" stroke-width="0.9"/>
+  <text x="56" y="287.5" class="sans" font-size="10.8" font-weight="700" fill="#c4b5fd">16 并发会话 · /teamwork · 原生 PDF 工具箱 · QQ 1137344968</text>
+
+  <circle cx="460" cy="201" r="14" fill="#151c2c" stroke="#28344b" stroke-width="1.2"/>
+  <text x="460" y="206" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#7d90ab">×</text>
+
+  <rect x="476" y="90" width="416" height="222" rx="14" fill="#151c2c" fill-opacity="0.90" stroke="#1e567a" stroke-width="1.3"/>
+  <rect x="476" y="106" width="4" height="28" rx="2" fill="#38bdf8"/>
+  <text x="492" y="121" class="sans" font-size="16" font-weight="800" fill="#f1f5f9">Codnexture</text>
+  <rect x="594" y="105" width="122" height="20" rx="6" fill="#102536" stroke="#1e567a" stroke-width="0.9"/>
+  <text x="655" y="118.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#7dd3fc">ha.chi.codnexture</text>
+  <text x="876" y="119" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#7dd3fc">Free Closed Beta</text>
+  <line x1="492" y1="138" x2="876" y2="138" stroke="#263248" stroke-width="1"/>
+
+  <rect x="492" y="148" width="384" height="34" rx="8" fill="#0b101b" stroke="#263248" stroke-width="0.9"/>
+  <text x="504" y="168.5" class="mono" font-size="10" font-weight="700" fill="#7dd3fc">KERNEL</text>
+  <text x="564" y="168.5" class="sans" font-size="11.2" font-weight="600" fill="#f1f5f9">codex-app-server · 自编译 16KB ARM64 (4 Patches)</text>
+
+  <rect x="492" y="188" width="384" height="34" rx="8" fill="#0b101b" stroke="#263248" stroke-width="0.9"/>
+  <text x="504" y="208.5" class="mono" font-size="10" font-weight="700" fill="#7dd3fc">BRIDGE</text>
+  <text x="564" y="208.5" class="sans" font-size="11.2" font-weight="600" fill="#f1f5f9">原生 Responses + 18 项双向无损 Chat 代理</text>
+
+  <rect x="492" y="228" width="384" height="34" rx="8" fill="#0b101b" stroke="#263248" stroke-width="0.9"/>
+  <text x="504" y="248.5" class="mono" font-size="10" font-weight="700" fill="#7dd3fc">AUTH</text>
+  <text x="564" y="248.5" class="sans" font-size="11.2" font-weight="600" fill="#f1f5f9">ChatGPT OAuth/Device · OpenAI Key · 自定义端点</text>
+
+  <rect x="492" y="268" width="384" height="32" rx="8" fill="#102536" stroke="#1e567a" stroke-width="0.9"/>
+  <text x="504" y="287.5" class="sans" font-size="10.8" font-weight="700" fill="#7dd3fc">~2K 极简宿主指令 · 自动压缩 · 免费领码 QQ 552933101</text>
+
+  <rect x="28" y="328" width="864" height="72" rx="14" fill="#151c2c" fill-opacity="0.90" stroke="#1f4d52" stroke-width="1.2"/>
+  <rect x="28" y="340" width="3.5" height="18" rx="1.75" fill="#34d399"/>
+  <text x="44" y="352" class="mono" font-size="10.2" font-weight="700" fill="#5eead4">SHARED CORE FOUNDATION · 共享纯原生底座</text>
+  <text x="876" y="352" text-anchor="end" class="mono" font-size="10" font-weight="600" fill="#7d90ab">Dual-APK Independent Install &amp; Split-Screen</text>
+
+  <rect x="44" y="364" width="152" height="24" rx="7" fill="#1c2538" stroke="#2f3d58" stroke-width="0.9"/>
+  <text x="120" y="379.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#f1f5f9">144Hz Pure Java UI</text>
+
+  <rect x="204" y="364" width="174" height="24" rx="7" fill="#1c2538" stroke="#2f3d58" stroke-width="0.9"/>
+  <text x="291" y="379.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#f1f5f9">19 模块 · 329+ Linux 工具</text>
+
+  <rect x="386" y="364" width="176" height="24" rx="7" fill="#1c2538" stroke="#2f3d58" stroke-width="0.9"/>
+  <text x="474" y="379.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#f1f5f9">Android 16+ 原生工作岛</text>
+
+  <rect x="570" y="364" width="144" height="24" rx="7" fill="#14262c" stroke="#1f4d52" stroke-width="0.9"/>
+  <text x="642" y="379.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#5eead4">零遥测 · 零广告</text>
+
+  <rect x="722" y="364" width="154" height="24" rx="7" fill="#1c2538" stroke="#2f3d58" stroke-width="0.9"/>
+  <text x="799" y="379.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#f1f5f9">独立包名 · 同机共存</text>
+</svg>
