@@ -128,7 +128,6 @@ html[data-theme="dark"] {
 /* Base Reset — STRICTLY NO transition: background-color on body (Chromium tile-tear protection) */
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--bg-canvas);
@@ -141,7 +140,6 @@ body {
   line-height: 1.66;
   color: var(--ink-1);
   background: var(--bg-canvas);
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-break: strict;
@@ -286,11 +284,7 @@ html[lang="en"] .sec-h2 { line-height: 1.08; }
   height: var(--header-h);
   z-index: 100;
   background: var(--nav-glass);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.22s var(--ease-expo);
-}
-.site-header.scrolled {
-  border-bottom-color: var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 .header-inner {
   height: 100%;
@@ -354,13 +348,12 @@ html[lang="en"] .sec-h2 { line-height: 1.08; }
   height: 100%;
   padding: 0 12px;
   font-size: 13.5px;
-  font-weight: 520;
+  font-weight: 560;
   color: var(--ink-2);
   white-space: nowrap;
-  transition: color 0.18s var(--ease-expo);
 }
 .nav-link:hover { color: var(--ink-1); }
-.nav-link.active { color: var(--ink-1); font-weight: 600; }
+.nav-link.active { color: var(--ink-1); }
 .nav-link::after {
   content: "";
   position: absolute;
@@ -369,7 +362,6 @@ html[lang="en"] .sec-h2 { line-height: 1.08; }
   background: var(--ink-1);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.24s var(--ease-expo);
 }
 .nav-link.active::after { transform: scaleX(1); }
 
@@ -414,18 +406,7 @@ html[lang="en"] .sec-h2 { line-height: 1.08; }
   margin: 0 2px;
 }
 
-/* 1.5px Monochrome Scroll Progress Hairline (GPU-composited, ZERO rainbow gradient!) */
-.scroll-hairline {
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 1.5px;
-  background: var(--ink-1);
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
-  pointer-events: none;
-  opacity: 0.82;
-}
+/* Zero scroll-linked animations or listeners for locked 144Hz compositor scrolling */
 
 /* ==========================================================================
    BAND 1 · ASYMMETRIC HERO HARDWARE GALLERY (P1-02 / P0-07 Deliberate Framing)
@@ -523,7 +504,7 @@ html[lang="en"] .hero-h1 {
   padding: 11px 12px;
   border-radius: 11px;
   border: 1px solid var(--hairline);
-  background: var(--bg-slab-grad);
+  background: var(--bg-slab);
   box-shadow: var(--catchlight), 0 1px 2px rgba(18, 18, 17, 0.035);
   text-align: left;
   transition: border-color 0.2s var(--ease-expo), background-color 0.2s, transform 0.1s var(--ease-press), box-shadow 0.2s;
@@ -1045,6 +1026,9 @@ html[data-theme="dark"] .hw-screen[data-skin="zhuyue"] {
   line-height: 1.5;
   color: var(--dev-ink);
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   white-space: pre;
 }
 .syn-k { color: var(--dev-accent); font-weight: 640; }
@@ -1120,6 +1104,9 @@ html[data-theme="dark"] .hw-screen[data-skin="zhuyue"] .ws-send-btn { color: #0B
   color: #D8DCE6;
   flex: 1;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   white-space: pre;
 }
 .t-dim { color: #71798D; } .t-cmd { color: #F5F7FA; } .t-cyan { color: #67D4FF; }
@@ -1545,7 +1532,7 @@ html[data-theme="dark"] .skin-swatch { border-color: rgba(255, 255, 255, 0.24); 
   min-height: 82px;
   border-radius: 12px;
   border: 1px solid var(--hairline);
-  background: var(--bg-slab-grad);
+  background: var(--bg-slab);
   box-shadow: var(--catchlight), 0 1px 2px rgba(18, 18, 17, 0.03);
   transition: border-color 0.18s var(--ease-expo), background-color 0.18s, transform 0.09s var(--ease-press), box-shadow 0.2s;
 }
@@ -1598,10 +1585,9 @@ html[data-theme="dark"] .skin-swatch { border-color: rgba(255, 255, 255, 0.24); 
   color: var(--ink-3);
 }
 
-/* Sticky Machined Prescription Console */
+/* Machined Prescription Console (Static flow — zero Android sticky hitch) */
 .prescription-console {
-  position: sticky;
-  top: calc(var(--header-h) + 18px);
+  align-self: start;
   border-radius: 16px;
   border: 1px solid var(--hairline-strong);
   background: var(--bg-slab);
@@ -1834,6 +1820,9 @@ html[data-theme="dark"] .skin-swatch { border-color: rgba(255, 255, 255, 0.24); 
   display: block;
   letter-spacing: 0.02em;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   white-space: nowrap;
 }
 .sha-bytes {
@@ -1860,6 +1849,9 @@ html[data-theme="dark"] .skin-swatch { border-color: rgba(255, 255, 255, 0.24); 
   align-items: center;
   gap: 2px;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
   max-width: 100%;
 }
@@ -1948,16 +1940,13 @@ html[data-theme="dark"] .diff-pill[aria-pressed="true"] .diff-switch-track {
   background: var(--ink-inv);
 }
 
-/* Sticky Dual-Flagship Table Header */
+/* Dual-Flagship Table Header (Static flow — zero mid-page Android sticky hitch) */
 .cmp-sticky-head {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 20;
   display: grid;
   grid-template-columns: minmax(152px, 0.65fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   padding: 13px 0;
-  background: var(--nav-glass);
+  background: transparent;
   border-bottom: 1px solid var(--hairline-strong);
   align-items: center;
 }
@@ -2172,8 +2161,8 @@ html[data-theme="dark"] .darkroom-chamber {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px -12px rgba(0, 0, 0, 0.56);
 }
 .cutaway-svg { display: block; width: 100%; height: auto; }
-.cutaway-desktop { display: block; }
-.cutaway-mobile { display: none; }
+.cutaway-svg .tm { font-family: var(--font-mono); }
+.cutaway-svg .ts { font-family: var(--font-sans); }
 
 .conductor-active {
   stroke-dasharray: 5 6;
@@ -2567,6 +2556,9 @@ html[data-theme="dark"] .darkroom-chamber {
   font-size: 12.5px;
   line-height: 1.7;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   white-space: pre;
   color: #E2E6EF;
 }
@@ -2899,6 +2891,7 @@ html[data-theme="dark"] .darkroom-chamber {
   .brand-ver { display: none; }
   .nav-link { padding: 0 8px; font-size: 12.5px; }
   .nav-link::after { left: 8px; right: 8px; }
+  .cmp-tab { padding: 12px 9px; font-size: 13px; }
   .header-inner { gap: 10px; }
   .band { padding: 64px 0; }
   .specs-grid {
@@ -3038,11 +3031,9 @@ html[data-theme="dark"] .darkroom-chamber {
     gap: 5px;
   }
 
-  /* P1-09: Mobile Compare Category Tab Fade Mask */
+  .cmp-tab { padding: 12px 9px; font-size: 12.8px; }
   .cmp-tabs-wrap {
-    padding-right: 32px;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+    padding-right: 0;
   }
 
   /* Comparison Matrix -> Clean Stacked Left-Accent-Bar Mobile Cards */
@@ -3079,9 +3070,7 @@ html[data-theme="dark"] .darkroom-chamber {
   }
   .cmp-val.is-codex .cmp-val-mob-tag::before { background: var(--codex); }
 
-  /* Privacy Cutaway Mobile SVG Swap */
-  .cutaway-desktop { display: none; }
-  .cutaway-mobile { display: block; }
+  /* Privacy Cutaway Mobile Padding */
   .cutaway-stage { padding: 10px; }
   .ch-tab { padding: 11px 11px; }
   .ch-title { font-size: 13px; }
@@ -3214,7 +3203,6 @@ html[data-theme="dark"] .darkroom-chamber {
         </button>
       </div>
     </div>
-    <div class="scroll-hairline" id="scroll-hairline" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -3848,12 +3836,30 @@ html[data-theme="dark"] .darkroom-chamber {
     }
   }
 
-  /* Hydrate all official app icons once from single JS constants */
+  /* Hydrate all official app icons once via shared Blob URLs (decodes each PNG once, zero mid-scroll decode) */
+  function dataUriToBlobUrl(dataUri) {
+    try {
+      var parts = dataUri.split(',');
+      var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+      var bin = atob(parts[1]);
+      var len = bin.length;
+      var buf = new Uint8Array(len);
+      for (var i = 0; i < len; i++) buf[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([buf], { type: mime }));
+    } catch (e) {
+      return dataUri;
+    }
+  }
+  ICON_HACHI = dataUriToBlobUrl(ICON_HACHI);
+  ICON_CODEX = dataUriToBlobUrl(ICON_CODEX);
+
   function hydrateIcons() {
     document.querySelectorAll('img[data-app-icon="hachi"]').forEach(function (img) {
+      img.decoding = 'async';
       img.src = ICON_HACHI;
     });
     document.querySelectorAll('img[data-app-icon="codex"]').forEach(function (img) {
+      img.decoding = 'async';
       img.src = ICON_CODEX;
     });
   }
@@ -4516,194 +4522,178 @@ html[data-theme="dark"] .darkroom-chamber {
     var n3TitleMob = zh ? '指定模型服务商' : 'Model Provider';
     var n4Title = zh ? '作者服务器' : 'Author Server';
 
-    var desktopSvg =
-      '<svg class="cutaway-svg cutaway-desktop" viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(zh ? '本地隐私与硬件安全边界剖面图' : 'Local Privacy & Security Boundary Architectural Cutaway') + '">' +
-        '<defs>' +
-          '<pattern id="enclave-grid-d" width="14" height="14" patternUnits="userSpaceOnUse">' +
-            '<path d="M 14 0 L 0 0 0 14" fill="none" stroke="' + cHatch + '" stroke-width="0.7"/>' +
-          '</pattern>' +
-          '<pattern id="wall-hatch-d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-            '<line x1="0" y1="0" x2="0" y2="6" stroke="' + cRule + '" stroke-width="1.2"/>' +
-          '</pattern>' +
-        '</defs>' +
+    var isCompactView = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+    if (!isCompactView) {
+      return (
+        '<svg class="cutaway-svg cutaway-desktop" viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(zh ? '本地隐私与硬件安全边界剖面图' : 'Local Privacy & Security Boundary Architectural Cutaway') + '">' +
+          '<rect x="14" y="14" width="552" height="292" rx="14" fill="' + cZoneBg + '" stroke="' + cRule + '" stroke-width="1"/>' +
+          '<rect x="15" y="48" width="550" height="230" fill="rgba(255,255,255,0.014)"/>' +
+          '<line x1="26" y1="48" x2="554" y2="48" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
+          '<line x1="26" y1="278" x2="554" y2="278" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
+          '<circle cx="34" cy="31" r="3.2" fill="' + cLocal + '"/>' +
+          '<text class="tm" x="44" y="34.5" fill="' + cInk + '" font-size="9.5" font-weight="600" letter-spacing="0.8">' + esc(zh ? '设备内部 · ANDROID 本地沙盒' : 'ON\u2011DEVICE ENCLAVE · ANDROID SANDBOX') + '</text>' +
+          '<text class="tm" x="550" y="34.5" text-anchor="end" fill="' + cMuted + '" font-size="8.8" letter-spacing="0.6">' + esc(zh ? '零遥测 · 零广告' : 'ZERO TELEMETRY · 0 ADS') + '</text>' +
+          '<text class="tm" x="30" y="295" fill="' + cMuted + '" font-size="8.6" letter-spacing="0.5">' + esc(zh ? '物理设备隔离边界 · 免 ROOT · 仅限 127.0.0.1 回环' : 'PHYSICAL DEVICE PERIMETER · NON-ROOT · 127.0.0.1 LOOPBACK ONLY') + '</text>' +
+          '<text class="tm" x="550" y="295" text-anchor="end" fill="' + cLocal + '" font-size="8.6" font-weight="600">UID ISOLATED</text>' +
 
-        '<rect x="14" y="14" width="552" height="292" rx="14" fill="' + cZoneBg + '" stroke="' + cRule + '" stroke-width="1"/>' +
-        '<rect x="15" y="48" width="550" height="230" fill="url(#enclave-grid-d)"/>' +
-        '<line x1="26" y1="48" x2="554" y2="48" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
-        '<line x1="26" y1="278" x2="554" y2="278" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
-        '<circle cx="34" cy="31" r="3.2" fill="' + cLocal + '"/>' +
-        '<text x="44" y="34.5" fill="' + cInk + '" font-family="var(--font-mono)" font-size="9.5" font-weight="600" letter-spacing="0.8">' + esc(zh ? '设备内部 · ANDROID 本地沙盒' : 'ON\u2011DEVICE ENCLAVE · ANDROID SANDBOX') + '</text>' +
-        '<text x="550" y="34.5" text-anchor="end" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.8" letter-spacing="0.6">' + esc(zh ? '零遥测 · 零广告' : 'ZERO TELEMETRY · 0 ADS') + '</text>' +
-        '<text x="30" y="295" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.6" letter-spacing="0.5">' + esc(zh ? '物理设备隔离边界 · 免 ROOT · 仅限 127.0.0.1 回环' : 'PHYSICAL DEVICE PERIMETER · NON-ROOT · 127.0.0.1 LOOPBACK ONLY') + '</text>' +
-        '<text x="550" y="295" text-anchor="end" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.6" font-weight="600">UID ISOLATED</text>' +
+          '<rect x="606" y="14" width="340" height="292" rx="14" fill="' + cZoneBg + '" fill-opacity="0.65" stroke="' + cRule + '" stroke-width="1"/>' +
+          '<line x1="618" y1="48" x2="934" y2="48" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
+          '<line x1="618" y1="278" x2="934" y2="278" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
+          '<text class="tm" x="620" y="34.5" fill="' + cMuted + '" font-size="9.5" font-weight="600" letter-spacing="0.9">' + esc(zh ? '外部网络区域' : 'EXTERNAL NETWORK') + '</text>' +
+          '<text class="tm" x="932" y="34.5" text-anchor="end" fill="' + cMuted + '" font-size="8.8">TLS 1.3</text>' +
+          '<text class="tm" x="620" y="295" fill="' + cMuted + '" font-size="8.6">' + esc(zh ? '仅出站直连 · 无后台静默回传' : 'OUTBOUND ONLY · NO SILENT SYNC') + '</text>' +
+          '<text class="tm" x="932" y="295" text-anchor="end" fill="' + (isBeta ? cLocal : cDanger) + '" font-size="8.6" font-weight="600">' + (isBeta ? 'LEASE ONLY' : '0 B RELAY') + '</text>' +
 
-        '<rect x="606" y="14" width="340" height="292" rx="14" fill="' + cZoneBg + '" fill-opacity="0.65" stroke="' + cRule + '" stroke-width="1"/>' +
-        '<line x1="618" y1="48" x2="934" y2="48" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
-        '<line x1="618" y1="278" x2="934" y2="278" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
-        '<text x="620" y="34.5" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="9.5" font-weight="600" letter-spacing="0.9">' + esc(zh ? '外部网络区域' : 'EXTERNAL NETWORK') + '</text>' +
-        '<text x="932" y="34.5" text-anchor="end" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.8">TLS 1.3</text>' +
-        '<text x="620" y="295" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.6">' + esc(zh ? '仅出站直连 · 无后台静默回传' : 'OUTBOUND ONLY · NO SILENT SYNC') + '</text>' +
-        '<text x="932" y="295" text-anchor="end" fill="' + (isBeta ? cLocal : cDanger) + '" font-family="var(--font-mono)" font-size="8.6" font-weight="600">' + (isBeta ? 'LEASE ONLY' : '0 B RELAY') + '</text>' +
+          '<rect x="583" y="14" width="8" height="292" fill="' + cWallFill + '"/>' +
+          '<line x1="583" y1="14" x2="583" y2="306" stroke="' + cMuted + '" stroke-opacity="0.56" stroke-width="1"/>' +
+          '<line x1="591" y1="14" x2="591" y2="306" stroke="' + cMuted + '" stroke-opacity="0.56" stroke-width="1"/>' +
+          '<path d="M579 34h4M591 34h4M579 58h4M591 58h4M579 82h4M591 82h4M579 252h4M591 252h4M579 278h4M591 278h4" stroke="' + cMuted + '" stroke-opacity="0.48" stroke-width="1"/>' +
+          '<rect x="580" y="99" width="14" height="16" rx="3" fill="' + cCanvas + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.2"/>' +
+          '<rect x="580" y="213" width="14" height="16" rx="3" fill="' + cCanvas + '" stroke="' + (isBeta ? cLocal : cDanger) + '" stroke-width="1.2"/>' +
+          '<rect x="578" y="132" width="18" height="64" rx="4" fill="' + cCanvas + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
+          '<text class="tm" x="587" y="164" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 587 164)" fill="#AAB4C8" font-size="7.2" font-weight="600" letter-spacing="1.2">BOUNDARY</text>' +
 
-        '<rect x="583" y="14" width="8" height="292" fill="' + cWallFill + '"/>' +
-        '<rect x="583" y="14" width="8" height="292" fill="url(#wall-hatch-d)"/>' +
-        '<line x1="583" y1="14" x2="583" y2="306" stroke="' + cMuted + '" stroke-opacity="0.56" stroke-width="1"/>' +
-        '<line x1="591" y1="14" x2="591" y2="306" stroke="' + cMuted + '" stroke-opacity="0.56" stroke-width="1"/>' +
-        '<path d="M579 34h4M591 34h4M579 58h4M591 58h4M579 82h4M591 82h4M579 252h4M591 252h4M579 278h4M591 278h4" stroke="' + cMuted + '" stroke-opacity="0.48" stroke-width="1"/>' +
-        '<rect x="580" y="99" width="14" height="16" rx="3" fill="' + cCanvas + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.2"/>' +
-        '<rect x="580" y="213" width="14" height="16" rx="3" fill="' + cCanvas + '" stroke="' + (isBeta ? cLocal : cDanger) + '" stroke-width="1.2"/>' +
-        '<rect x="578" y="132" width="18" height="64" rx="4" fill="' + cCanvas + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
-        '<text x="587" y="164" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 587 164)" fill="#AAB4C8" font-family="var(--font-mono)" font-size="7.2" font-weight="600" letter-spacing="1.2">BOUNDARY</text>' +
+          '<line x1="234" y1="164" x2="328" y2="164" stroke="' + cLocal + '" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<line x1="234" y1="164" x2="328" y2="164" stroke="' + cLocal + '" stroke-width="1.6" class="conductor-active"/>' +
+          '<circle cx="281" cy="164" r="6.5" fill="' + cLocal + '" fill-opacity="0.20"/>' +
+          '<circle cx="281" cy="164" r="3" fill="' + cLocal + '"/>' +
+          '<rect x="238" y="126" width="86" height="21" rx="5" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
+          '<text class="tm" x="281" y="139.5" text-anchor="middle" fill="' + cInk + '" font-size="8.8" font-weight="600">' + esc(hop1) + '</text>' +
+          '<text class="tm" x="281" y="183" text-anchor="middle" fill="' + cMuted + '" font-size="8">LOCAL IPC</text>' +
 
-        '<line x1="234" y1="164" x2="328" y2="164" stroke="' + cLocal + '" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round"/>' +
-        '<line x1="234" y1="164" x2="328" y2="164" stroke="' + cLocal + '" stroke-width="1.6" class="conductor-active"/>' +
-        '<circle cx="281" cy="164" r="6.5" fill="' + cLocal + '" fill-opacity="0.20"/>' +
-        '<circle cx="281" cy="164" r="3" fill="' + cLocal + '"/>' +
-        '<rect x="238" y="126" width="86" height="21" rx="5" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
-        '<text x="281" y="139.5" text-anchor="middle" fill="' + cInk + '" font-family="var(--font-mono)" font-size="8.8" font-weight="600">' + esc(hop1) + '</text>' +
-        '<text x="281" y="183" text-anchor="middle" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8">LOCAL IPC</text>' +
+          (isDirect
+            ? '<line x1="552" y1="107" x2="716" y2="107" stroke="' + cDirect + '" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round"/>' +
+              '<line x1="552" y1="107" x2="716" y2="107" stroke="' + cDirect + '" stroke-width="1.8" class="conductor-active"/>' +
+              '<circle cx="660" cy="107" r="7" fill="' + cDirect + '" fill-opacity="0.20"/>' +
+              '<circle cx="660" cy="107" r="3.2" fill="' + cDirect + '"/>' +
+              '<rect x="614" y="68" width="92" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cDirect + '" stroke-width="1.1"/>' +
+              '<text class="tm" x="660" y="81.8" text-anchor="middle" fill="' + cDirect + '" font-size="8.8" font-weight="700">' + esc(zh ? f.gateTopZh : f.gateTopEn) + '</text>' +
+              '<text class="tm" x="660" y="126" text-anchor="middle" fill="' + cMuted + '" font-size="8.4">' + esc(zh ? f.subTopZh : f.subTopEn) + '</text>'
+            : '<line x1="552" y1="107" x2="640" y2="107" stroke="' + cDormant + '" stroke-width="1.3"/>' +
+              '<line x1="680" y1="107" x2="716" y2="107" stroke="' + cDormant + '" stroke-width="1.3" stroke-dasharray="3 4"/>' +
+              '<line x1="640" y1="107" x2="673" y2="87" stroke="' + cMuted + '" stroke-width="1.8" stroke-linecap="round"/>' +
+              '<circle cx="640" cy="107" r="3.2" fill="' + cCanvas + '" stroke="' + cMuted + '" stroke-width="1.4"/>' +
+              '<circle cx="680" cy="107" r="3.2" fill="' + cCanvas + '" stroke="' + cDormant + '" stroke-width="1.4"/>' +
+              '<rect x="616" y="61" width="88" height="20" rx="10" fill="' + cCanvas + '" stroke="' + cRule + '" stroke-width="1"/>' +
+              '<text class="tm" x="660" y="74.3" text-anchor="middle" fill="' + cMuted + '" font-size="8.5" font-weight="600">' + esc(zh ? '不经模型端' : 'BYPASSED') + '</text>') +
 
-        (isDirect
-          ? '<line x1="552" y1="107" x2="716" y2="107" stroke="' + cDirect + '" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round"/>' +
-            '<line x1="552" y1="107" x2="716" y2="107" stroke="' + cDirect + '" stroke-width="1.8" class="conductor-active"/>' +
-            '<circle cx="660" cy="107" r="7" fill="' + cDirect + '" fill-opacity="0.20"/>' +
-            '<circle cx="660" cy="107" r="3.2" fill="' + cDirect + '"/>' +
-            '<rect x="614" y="68" width="92" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cDirect + '" stroke-width="1.1"/>' +
-            '<text x="660" y="81.8" text-anchor="middle" fill="' + cDirect + '" font-family="var(--font-mono)" font-size="8.8" font-weight="700">' + esc(zh ? f.gateTopZh : f.gateTopEn) + '</text>' +
-            '<text x="660" y="126" text-anchor="middle" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.4">' + esc(zh ? f.subTopZh : f.subTopEn) + '</text>'
-          : '<line x1="552" y1="107" x2="640" y2="107" stroke="' + cDormant + '" stroke-width="1.3"/>' +
-            '<line x1="680" y1="107" x2="716" y2="107" stroke="' + cDormant + '" stroke-width="1.3" stroke-dasharray="3 4"/>' +
-            '<line x1="640" y1="107" x2="673" y2="87" stroke="' + cMuted + '" stroke-width="1.8" stroke-linecap="round"/>' +
-            '<circle cx="640" cy="107" r="3.2" fill="' + cCanvas + '" stroke="' + cMuted + '" stroke-width="1.4"/>' +
-            '<circle cx="680" cy="107" r="3.2" fill="' + cCanvas + '" stroke="' + cDormant + '" stroke-width="1.4"/>' +
-            '<rect x="616" y="61" width="88" height="20" rx="10" fill="' + cCanvas + '" stroke="' + cRule + '" stroke-width="1"/>' +
-            '<text x="660" y="74.3" text-anchor="middle" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.5" font-weight="600">' + esc(zh ? '不经模型端' : 'BYPASSED') + '</text>') +
+          (isBeta
+            ? '<line x1="552" y1="221" x2="716" y2="221" stroke="' + cLocal + '" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round"/>' +
+              '<line x1="552" y1="221" x2="716" y2="221" stroke="' + cLocal + '" stroke-width="1.8" class="conductor-active"/>' +
+              '<circle cx="640" cy="221" r="3.4" fill="' + cLocal + '" stroke="' + cCanvas + '" stroke-width="1"/>' +
+              '<circle cx="680" cy="221" r="3.4" fill="' + cLocal + '" stroke="' + cCanvas + '" stroke-width="1"/>' +
+              '<rect x="652" y="217.5" width="16" height="7" rx="3.5" fill="' + cLocal + '"/>' +
+              '<circle cx="618" cy="221" r="7" fill="' + cLocal + '" fill-opacity="0.20"/>' +
+              '<circle cx="618" cy="221" r="3.2" fill="' + cLocal + '"/>' +
+              '<rect x="612" y="181" width="96" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cLocal + '" stroke-width="1.1"/>' +
+              '<text class="tm" x="660" y="194.8" text-anchor="middle" fill="' + cLocal + '" font-size="8.6" font-weight="700">' + esc(zh ? f.gateBotZh : f.gateBotEn) + '</text>' +
+              '<text class="tm" x="660" y="242" text-anchor="middle" fill="' + cLocal + '" font-size="8.4">' + esc(zh ? f.subBotZh : f.subBotEn) + '</text>'
+            : '<line x1="552" y1="221" x2="640" y2="221" stroke="' + cDanger + '" stroke-opacity="0.48" stroke-width="1.5"/>' +
+              '<line x1="680" y1="221" x2="716" y2="221" stroke="' + cDormant + '" stroke-width="1.2" stroke-dasharray="3 4"/>' +
+              '<line x1="660" y1="214" x2="660" y2="228" stroke="' + cDanger + '" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="2 2"/>' +
+              '<line x1="640" y1="221" x2="674" y2="199" stroke="' + cDanger + '" stroke-width="2.2" stroke-linecap="round"/>' +
+              '<circle cx="674" cy="199" r="2.2" fill="' + cDanger + '"/>' +
+              '<path d="M 669 205 A 28 28 0 0 1 676 216" fill="none" stroke="' + cDanger + '" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="2 2"/>' +
+              '<circle cx="640" cy="221" r="3.6" fill="' + cCanvas + '" stroke="' + cDanger + '" stroke-width="1.6"/>' +
+              '<circle cx="680" cy="221" r="3.6" fill="' + cCanvas + '" stroke="' + cDormant + '" stroke-width="1.5"/>' +
+              '<rect x="612" y="164" width="96" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cDanger + '" stroke-width="1.15"/>' +
+              '<text class="tm" x="660" y="177.8" text-anchor="middle" fill="' + cDanger + '" font-size="8.6" font-weight="700">BLOCKED · 0 B</text>' +
+              '<text class="tm" x="660" y="244" text-anchor="middle" fill="' + cDanger + '" font-size="8.4" font-weight="600">' + esc(zh ? '物理断路隔离' : 'HARD AIR-GAP') + '</text>') +
 
-        (isBeta
-          ? '<line x1="552" y1="221" x2="716" y2="221" stroke="' + cLocal + '" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round"/>' +
-            '<line x1="552" y1="221" x2="716" y2="221" stroke="' + cLocal + '" stroke-width="1.8" class="conductor-active"/>' +
-            '<circle cx="640" cy="221" r="3.4" fill="' + cLocal + '" stroke="' + cCanvas + '" stroke-width="1"/>' +
-            '<circle cx="680" cy="221" r="3.4" fill="' + cLocal + '" stroke="' + cCanvas + '" stroke-width="1"/>' +
-            '<rect x="652" y="217.5" width="16" height="7" rx="3.5" fill="' + cLocal + '"/>' +
-            '<circle cx="618" cy="221" r="7" fill="' + cLocal + '" fill-opacity="0.20"/>' +
-            '<circle cx="618" cy="221" r="3.2" fill="' + cLocal + '"/>' +
-            '<rect x="612" y="181" width="96" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cLocal + '" stroke-width="1.1"/>' +
-            '<text x="660" y="194.8" text-anchor="middle" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.6" font-weight="700">' + esc(zh ? f.gateBotZh : f.gateBotEn) + '</text>' +
-            '<text x="660" y="242" text-anchor="middle" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.4">' + esc(zh ? f.subBotZh : f.subBotEn) + '</text>'
-          : '<line x1="552" y1="221" x2="640" y2="221" stroke="' + cDanger + '" stroke-opacity="0.48" stroke-width="1.5"/>' +
-            '<line x1="680" y1="221" x2="716" y2="221" stroke="' + cDormant + '" stroke-width="1.2" stroke-dasharray="3 4"/>' +
-            '<line x1="660" y1="214" x2="660" y2="228" stroke="' + cDanger + '" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="2 2"/>' +
-            '<line x1="640" y1="221" x2="674" y2="199" stroke="' + cDanger + '" stroke-width="2.2" stroke-linecap="round"/>' +
-            '<circle cx="674" cy="199" r="2.2" fill="' + cDanger + '"/>' +
-            '<path d="M 669 205 A 28 28 0 0 1 676 216" fill="none" stroke="' + cDanger + '" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="2 2"/>' +
-            '<circle cx="640" cy="221" r="3.6" fill="' + cCanvas + '" stroke="' + cDanger + '" stroke-width="1.6"/>' +
-            '<circle cx="680" cy="221" r="3.6" fill="' + cCanvas + '" stroke="' + cDormant + '" stroke-width="1.5"/>' +
-            '<rect x="612" y="164" width="96" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cDanger + '" stroke-width="1.15"/>' +
-            '<text x="660" y="177.8" text-anchor="middle" fill="' + cDanger + '" font-family="var(--font-mono)" font-size="8.6" font-weight="700">BLOCKED · 0 B</text>' +
-            '<text x="660" y="244" text-anchor="middle" fill="' + cDanger + '" font-family="var(--font-mono)" font-size="8.4" font-weight="600">' + esc(zh ? '物理断路隔离' : 'HARD AIR-GAP') + '</text>') +
+          '<g>' +
+            '<rect x="28" y="74" width="206" height="180" rx="10" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="1"/>' +
+            '<rect x="28" y="90" width="3.5" height="148" rx="1.75" fill="' + cLocal + '"/>' +
+            '<circle cx="44" cy="94" r="2.8" fill="' + cLocal + '"/>' +
+            '<text class="tm" x="53" y="97.2" fill="' + cLocal + '" font-size="8.8" font-weight="600" letter-spacing="0.9">01 · LOCAL</text>' +
+            '<text class="ts" x="42" y="124" fill="' + cInk + '" font-size="13.5" font-weight="700">' + esc(n1Title) + '</text>' +
+            '<text class="tm" x="42" y="144" fill="' + cMuted + '" font-size="10">allowBackup="false"</text>' +
+            '<line x1="42" y1="160" x2="220" y2="160" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
+            '<text class="tm" x="42" y="181" fill="' + cMuted + '" font-size="9.2">' + esc(zh ? '· 私有目录 /data/user/0' : '· Private /data/user/0') + '</text>' +
+            '<text class="tm" x="42" y="201" fill="' + cMuted + '" font-size="9.2">' + esc(zh ? '· 零共享存储 · 零云备份' : '· No shared storage') + '</text>' +
+            '<text class="tm" x="42" y="221" fill="' + cMuted + '" font-size="9.2">' + esc(zh ? '· 凭据严格封闭在本地' : '· Keys sealed locally') + '</text>' +
+            '<circle cx="234" cy="164" r="4" fill="' + cModFill + '" stroke="' + cLocal + '" stroke-width="1.6"/>' +
+          '</g>' +
 
-        '<g>' +
-          '<rect x="28" y="74" width="206" height="180" rx="10" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="1"/>' +
-          '<rect x="28" y="90" width="3.5" height="148" rx="1.75" fill="' + cLocal + '"/>' +
-          '<circle cx="44" cy="94" r="2.8" fill="' + cLocal + '"/>' +
-          '<text x="53" y="97.2" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.8" font-weight="600" letter-spacing="0.9">01 · LOCAL</text>' +
-          '<text x="42" y="124" fill="' + cInk + '" font-family="var(--font-sans)" font-size="13.5" font-weight="700">' + esc(n1Title) + '</text>' +
-          '<text x="42" y="144" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="10">allowBackup="false"</text>' +
-          '<line x1="42" y1="160" x2="220" y2="160" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
-          '<text x="42" y="181" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="9.2">' + esc(zh ? '· 私有目录 /data/user/0' : '· Private /data/user/0') + '</text>' +
-          '<text x="42" y="201" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="9.2">' + esc(zh ? '· 零共享存储 · 零云备份' : '· No shared storage') + '</text>' +
-          '<text x="42" y="221" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="9.2">' + esc(zh ? '· 凭据严格封闭在本地' : '· Keys sealed locally') + '</text>' +
-          '<circle cx="234" cy="164" r="4" fill="' + cModFill + '" stroke="' + cLocal + '" stroke-width="1.6"/>' +
-        '</g>' +
+          '<g>' +
+            '<rect x="328" y="74" width="224" height="180" rx="10" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="1"/>' +
+            '<rect x="328" y="90" width="3.5" height="148" rx="1.75" fill="' + cLocal + '"/>' +
+            '<circle cx="344" cy="94" r="2.8" fill="' + cLocal + '"/>' +
+            '<text class="tm" x="353" y="97.2" fill="' + cLocal + '" font-size="8.8" font-weight="600" letter-spacing="0.9">02 · ON-DEVICE</text>' +
+            '<text class="ts" x="342" y="124" fill="' + cInk + '" font-size="13.5" font-weight="700">' + esc(n2Title) + '</text>' +
+            '<text class="tm" x="342" y="144" fill="' + cMuted + '" font-size="10">127.0.0.1 · 256-bit HMAC</text>' +
+            '<line x1="342" y1="160" x2="538" y2="160" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
+            '<text class="tm" x="342" y="181" fill="' + cMuted + '" font-size="9.2">· Anti-SSRF · DNS Pinning</text>' +
+            '<text class="tm" x="342" y="201" fill="' + cMuted + '" font-size="9.2">' + esc(zh ? '· Host / Origin 严格校验' : '· Strict Host/Origin guard') + '</text>' +
+            '<text class="tm" x="342" y="221" fill="' + cMuted + '" font-size="9.2">' + esc(zh ? '· 流式敏感密钥自动脱敏' : '· Streaming secret redaction') + '</text>' +
+            '<circle cx="328" cy="164" r="4" fill="' + cModFill + '" stroke="' + cLocal + '" stroke-width="1.6"/>' +
+            '<circle cx="552" cy="107" r="4" fill="' + cModFill + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.6"/>' +
+            '<circle cx="552" cy="221" r="4" fill="' + cModFill + '" stroke="' + (isBeta ? cLocal : cDanger) + '" stroke-width="1.6"/>' +
+          '</g>' +
 
-        '<g>' +
-          '<rect x="328" y="74" width="224" height="180" rx="10" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="1"/>' +
-          '<rect x="328" y="90" width="3.5" height="148" rx="1.75" fill="' + cLocal + '"/>' +
-          '<circle cx="344" cy="94" r="2.8" fill="' + cLocal + '"/>' +
-          '<text x="353" y="97.2" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.8" font-weight="600" letter-spacing="0.9">02 · ON-DEVICE</text>' +
-          '<text x="342" y="124" fill="' + cInk + '" font-family="var(--font-sans)" font-size="13.5" font-weight="700">' + esc(n2Title) + '</text>' +
-          '<text x="342" y="144" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="10">127.0.0.1 · 256-bit HMAC</text>' +
-          '<line x1="342" y1="160" x2="538" y2="160" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
-          '<text x="342" y="181" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="9.2">· Anti-SSRF · DNS Pinning</text>' +
-          '<text x="342" y="201" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="9.2">' + esc(zh ? '· Host / Origin 严格校验' : '· Strict Host/Origin guard') + '</text>' +
-          '<text x="342" y="221" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="9.2">' + esc(zh ? '· 流式敏感密钥自动脱敏' : '· Streaming secret redaction') + '</text>' +
-          '<circle cx="328" cy="164" r="4" fill="' + cModFill + '" stroke="' + cLocal + '" stroke-width="1.6"/>' +
-          '<circle cx="552" cy="107" r="4" fill="' + cModFill + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.6"/>' +
-          '<circle cx="552" cy="221" r="4" fill="' + cModFill + '" stroke="' + (isBeta ? cLocal : cDanger) + '" stroke-width="1.6"/>' +
-        '</g>' +
+          '<g opacity="' + (isDirect ? '1' : '0.72') + '">' +
+            '<rect x="716" y="60" width="218" height="94" rx="10" fill="' + (isDirect ? cModFill : cModMuted) + '" stroke="' + (isDirect ? cDirect : cRule) + '" stroke-opacity="' + (isDirect ? '0.6' : '1') + '" stroke-width="1"/>' +
+            (isDirect ? '<rect x="716" y="74" width="3.5" height="66" rx="1.75" fill="' + cDirect + '"/>' : '') +
+            '<text class="tm" x="732" y="82" fill="' + (isDirect ? cDirect : '#929CB0') + '" font-size="8.6" font-weight="600" letter-spacing="0.9">03 · DIRECT TLS</text>' +
+            '<text class="ts" x="732" y="106" fill="' + (isDirect ? cInk : '#C4CBD9') + '" font-size="13" font-weight="700">' + esc(n3Title) + '</text>' +
+            '<text class="ts" x="732" y="125" fill="' + (isDirect ? cMuted : '#8E97AB') + '" font-size="10.2">' + esc(zh ? 'Google / OpenAI / 自定义端点' : 'Google / OpenAI / Custom API') + '</text>' +
+            '<text class="tm" x="732" y="142" fill="' + (isDirect ? cMuted : '#828B9F') + '" font-size="8.8">' + esc(zh ? '端到端直连 · 绝无中转' : 'Direct HTTPS · Zero relay') + '</text>' +
+            '<circle cx="716" cy="107" r="4" fill="' + cModFill + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.6"/>' +
+          '</g>' +
 
-        '<g opacity="' + (isDirect ? '1' : '0.72') + '">' +
-          '<rect x="716" y="60" width="218" height="94" rx="10" fill="' + (isDirect ? cModFill : cModMuted) + '" stroke="' + (isDirect ? cDirect : cRule) + '" stroke-opacity="' + (isDirect ? '0.6' : '1') + '" stroke-width="1"/>' +
-          (isDirect ? '<rect x="716" y="74" width="3.5" height="66" rx="1.75" fill="' + cDirect + '"/>' : '') +
-          '<text x="732" y="82" fill="' + (isDirect ? cDirect : '#929CB0') + '" font-family="var(--font-mono)" font-size="8.6" font-weight="600" letter-spacing="0.9">03 · DIRECT TLS</text>' +
-          '<text x="732" y="106" fill="' + (isDirect ? cInk : '#C4CBD9') + '" font-family="var(--font-sans)" font-size="13" font-weight="700">' + esc(n3Title) + '</text>' +
-          '<text x="732" y="125" fill="' + (isDirect ? cMuted : '#8E97AB') + '" font-family="var(--font-sans)" font-size="10.2">' + esc(zh ? 'Google / OpenAI / 自定义端点' : 'Google / OpenAI / Custom API') + '</text>' +
-          '<text x="732" y="142" fill="' + (isDirect ? cMuted : '#828B9F') + '" font-family="var(--font-mono)" font-size="8.8">' + esc(zh ? '端到端直连 · 绝无中转' : 'Direct HTTPS · Zero relay') + '</text>' +
-          '<circle cx="716" cy="107" r="4" fill="' + cModFill + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.6"/>' +
-        '</g>' +
+          '<g opacity="' + (isBeta ? '1' : '0.88') + '">' +
+            '<rect x="716" y="174" width="218" height="94" rx="10" fill="' + (isBeta ? cModFill : cModMuted) + '" stroke="' + (isBeta ? cLocal : cRule) + '" stroke-opacity="' + (isBeta ? '0.65' : '1') + '" ' + (isBeta ? 'stroke-width="1"' : 'stroke-width="1" stroke-dasharray="4 4"') + '/>' +
+            (isBeta ? '<rect x="716" y="188" width="3.5" height="66" rx="1.75" fill="' + cLocal + '"/>' : '') +
+            '<text class="tm" x="732" y="196" fill="' + (isBeta ? cLocal : cDanger) + '" font-size="8.6" font-weight="600" letter-spacing="0.9">' + (isBeta ? '04 · MINIMAL LEASE' : '04 · ZERO RELAY') + '</text>' +
+            '<text class="ts" x="732" y="220" fill="' + (isBeta ? cInk : '#CFD5E2') + '" font-size="13" font-weight="700">' + esc(n4Title) + '</text>' +
+            '<text class="ts" x="732" y="239" fill="' + (isBeta ? cMuted : '#96A0B4') + '" font-size="10.2">' + esc(isBeta ? (zh ? '仅核验免费激活码与租约' : 'Free Code & Lease Check Only') : (zh ? '0 B 物理断路 · 永不触达' : '0 B Air-Gap · Never Reached')) + '</text>' +
+            '<text class="tm" x="732" y="256" fill="' + (isBeta ? cMuted : '#848EA3') + '" font-size="8.8">' + esc(isBeta ? (zh ? '零代码 · 零对话 · 零密钥' : 'Zero code, chats, or keys') : (zh ? '无代码 · 无对话 · 无凭据' : 'No code · No chats · No keys')) + '</text>' +
+            '<circle cx="716" cy="221" r="4" fill="' + cModFill + '" stroke="' + (isBeta ? cLocal : cDormant) + '" stroke-width="1.6"/>' +
+          '</g>' +
+        '</svg>'
+      );
+    }
 
-        '<g opacity="' + (isBeta ? '1' : '0.88') + '">' +
-          '<rect x="716" y="174" width="218" height="94" rx="10" fill="' + (isBeta ? cModFill : cModMuted) + '" stroke="' + (isBeta ? cLocal : cRule) + '" stroke-opacity="' + (isBeta ? '0.65' : '1') + '" ' + (isBeta ? 'stroke-width="1"' : 'stroke-width="1" stroke-dasharray="4 4"') + '/>' +
-          (isBeta ? '<rect x="716" y="188" width="3.5" height="66" rx="1.75" fill="' + cLocal + '"/>' : '') +
-          '<text x="732" y="196" fill="' + (isBeta ? cLocal : cDanger) + '" font-family="var(--font-mono)" font-size="8.6" font-weight="600" letter-spacing="0.9">' + (isBeta ? '04 · MINIMAL LEASE' : '04 · ZERO RELAY') + '</text>' +
-          '<text x="732" y="220" fill="' + (isBeta ? cInk : '#CFD5E2') + '" font-family="var(--font-sans)" font-size="13" font-weight="700">' + esc(n4Title) + '</text>' +
-          '<text x="732" y="239" fill="' + (isBeta ? cMuted : '#96A0B4') + '" font-family="var(--font-sans)" font-size="10.2">' + esc(isBeta ? (zh ? '仅核验免费激活码与租约' : 'Free Code & Lease Check Only') : (zh ? '0 B 物理断路 · 永不触达' : '0 B Air-Gap · Never Reached')) + '</text>' +
-          '<text x="732" y="256" fill="' + (isBeta ? cMuted : '#848EA3') + '" font-family="var(--font-mono)" font-size="8.8">' + esc(isBeta ? (zh ? '零代码 · 零对话 · 零密钥' : 'Zero code, chats, or keys') : (zh ? '无代码 · 无对话 · 无凭据' : 'No code · No chats · No keys')) + '</text>' +
-          '<circle cx="716" cy="221" r="4" fill="' + cModFill + '" stroke="' + (isBeta ? cLocal : cDormant) + '" stroke-width="1.6"/>' +
-        '</g>' +
-      '</svg>';
-
-    var mobileSvg =
+    return (
       '<svg class="cutaway-svg cutaway-mobile" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(zh ? '移动端隐私边界架构图' : 'Mobile Local Privacy Boundary Cutaway') + '">' +
-        '<defs>' +
-          '<pattern id="enclave-grid-m" width="12" height="12" patternUnits="userSpaceOnUse">' +
-            '<path d="M 12 0 L 0 0 0 12" fill="none" stroke="' + cHatch + '" stroke-width="0.65"/>' +
-          '</pattern>' +
-          '<pattern id="wall-hatch-m" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-            '<line x1="0" y1="0" x2="0" y2="6" stroke="' + cRule + '" stroke-width="1.2"/>' +
-          '</pattern>' +
-        '</defs>' +
-
         '<rect x="10" y="8" width="340" height="214" rx="12" fill="' + cZoneBg + '" stroke="' + cRule + '" stroke-width="1"/>' +
-        '<rect x="11" y="34" width="338" height="187" rx="10" fill="url(#enclave-grid-m)"/>' +
+        '<rect x="11" y="34" width="338" height="187" rx="10" fill="rgba(255,255,255,0.014)"/>' +
         '<line x1="20" y1="34" x2="340" y2="34" stroke="' + cRuleSoft + '" stroke-width="1"/>' +
         '<circle cx="24" cy="21" r="2.8" fill="' + cLocal + '"/>' +
-        '<text x="33" y="24.2" fill="' + cInk + '" font-family="var(--font-mono)" font-size="8.6" font-weight="600" letter-spacing="0.5">' + esc(zh ? '设备内部 · ANDROID 本地沙盒' : 'ON\u2011DEVICE ENCLAVE · SANDBOX') + '</text>' +
-        '<text x="338" y="24.2" text-anchor="end" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8">0 TELEMETRY</text>' +
+        '<text class="tm" x="33" y="24.2" fill="' + cInk + '" font-size="8.6" font-weight="600" letter-spacing="0.5">' + esc(zh ? '设备内部 · ANDROID 本地沙盒' : 'ON\u2011DEVICE ENCLAVE · SANDBOX') + '</text>' +
+        '<text class="tm" x="338" y="24.2" text-anchor="end" fill="' + cMuted + '" font-size="8">0 TELEMETRY</text>' +
 
         '<line x1="180" y1="108" x2="180" y2="144" stroke="' + cLocal + '" stroke-opacity="0.28" stroke-width="3.2"/>' +
         '<line x1="180" y1="108" x2="180" y2="144" stroke="' + cLocal + '" stroke-width="1.6" class="conductor-active"/>' +
         '<circle cx="180" cy="126" r="6" fill="' + cLocal + '" fill-opacity="0.20"/>' +
         '<circle cx="180" cy="126" r="2.8" fill="' + cLocal + '"/>' +
-        '<text x="168" y="129.5" text-anchor="end" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8">LOCAL IPC</text>' +
+        '<text class="tm" x="168" y="129.5" text-anchor="end" fill="' + cMuted + '" font-size="8">LOCAL IPC</text>' +
         '<rect x="192" y="116" width="128" height="20" rx="5" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
-        '<text x="256" y="129.2" text-anchor="middle" fill="' + cInk + '" font-family="var(--font-mono)" font-size="8.6" font-weight="600">' + esc(hop1) + '</text>' +
+        '<text class="tm" x="256" y="129.2" text-anchor="middle" fill="' + cInk + '" font-size="8.6" font-weight="600">' + esc(hop1) + '</text>' +
 
         '<rect x="22" y="44" width="316" height="64" rx="9" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="1"/>' +
         '<rect x="22" y="54" width="3" height="44" rx="1.5" fill="' + cLocal + '"/>' +
-        '<text x="35" y="62" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.4" font-weight="600">01 · LOCAL</text>' +
-        '<text x="326" y="62" text-anchor="end" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.8">allowBackup="false"</text>' +
-        '<text x="35" y="83" fill="' + cInk + '" font-family="var(--font-sans)" font-size="13" font-weight="700">' + esc(n1Title) + '</text>' +
-        '<text x="35" y="99" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.8">' + esc(zh ? '私有目录 · 零共享存储 · 零云备份' : 'Private UID · No shared storage') + '</text>' +
+        '<text class="tm" x="35" y="62" fill="' + cLocal + '" font-size="8.4" font-weight="600">01 · LOCAL</text>' +
+        '<text class="tm" x="326" y="62" text-anchor="end" fill="' + cMuted + '" font-size="8.8">allowBackup="false"</text>' +
+        '<text class="ts" x="35" y="83" fill="' + cInk + '" font-size="13" font-weight="700">' + esc(n1Title) + '</text>' +
+        '<text class="tm" x="35" y="99" fill="' + cMuted + '" font-size="8.8">' + esc(zh ? '私有目录 · 零共享存储 · 零云备份' : 'Private UID · No shared storage') + '</text>' +
         '<circle cx="180" cy="108" r="3.4" fill="' + cModFill + '" stroke="' + cLocal + '" stroke-width="1.5"/>' +
 
         '<rect x="22" y="144" width="316" height="68" rx="9" fill="' + cModFill + '" stroke="' + cRule + '" stroke-width="1"/>' +
         '<rect x="22" y="154" width="3" height="48" rx="1.5" fill="' + cLocal + '"/>' +
-        '<text x="35" y="162" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.4" font-weight="600">02 · ON-DEVICE</text>' +
-        '<text x="326" y="162" text-anchor="end" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.8">127.0.0.1</text>' +
-        '<text x="35" y="183" fill="' + cInk + '" font-family="var(--font-sans)" font-size="13" font-weight="700">' + esc(n2Title) + '</text>' +
-        '<text x="35" y="201" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.8">256-bit HMAC · Anti-SSRF · DNS Pinning</text>' +
+        '<text class="tm" x="35" y="162" fill="' + cLocal + '" font-size="8.4" font-weight="600">02 · ON-DEVICE</text>' +
+        '<text class="tm" x="326" y="162" text-anchor="end" fill="' + cMuted + '" font-size="8.8">127.0.0.1</text>' +
+        '<text class="ts" x="35" y="183" fill="' + cInk + '" font-size="13" font-weight="700">' + esc(n2Title) + '</text>' +
+        '<text class="tm" x="35" y="201" fill="' + cMuted + '" font-size="8.8">256-bit HMAC · Anti-SSRF · DNS Pinning</text>' +
         '<circle cx="180" cy="144" r="3.4" fill="' + cModFill + '" stroke="' + cLocal + '" stroke-width="1.5"/>' +
 
         '<rect x="10" y="232" width="340" height="8" fill="' + cWallFill + '"/>' +
-        '<rect x="10" y="232" width="340" height="8" fill="url(#wall-hatch-m)"/>' +
         '<line x1="10" y1="232" x2="350" y2="232" stroke="' + cMuted + '" stroke-opacity="0.54" stroke-width="1"/>' +
         '<line x1="10" y1="240" x2="350" y2="240" stroke="' + cMuted + '" stroke-opacity="0.54" stroke-width="1"/>' +
         '<rect x="132" y="226" width="96" height="20" rx="10" fill="' + cCanvas + '" stroke="' + cRule + '" stroke-width="1"/>' +
-        '<text x="180" y="239.2" text-anchor="middle" fill="#AAB4C8" font-family="var(--font-mono)" font-size="8" font-weight="700" letter-spacing="0.6">' + esc(zh ? '硬件安全边界' : 'HW BOUNDARY') + '</text>' +
+        '<text class="tm" x="180" y="239.2" text-anchor="middle" fill="#AAB4C8" font-size="8" font-weight="700" letter-spacing="0.6">' + esc(zh ? '硬件安全边界' : 'HW BOUNDARY') + '</text>' +
 
         '<rect x="10" y="249" width="340" height="183" rx="12" fill="' + cZoneBg + '" fill-opacity="0.65" stroke="' + cRule + '" stroke-width="1"/>' +
-        '<text x="180" y="263" text-anchor="middle" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="7.8" letter-spacing="0.8">EXTERNAL NETWORK</text>' +
+        '<text class="tm" x="180" y="263" text-anchor="middle" fill="' + cMuted + '" font-size="7.8" letter-spacing="0.8">EXTERNAL NETWORK</text>' +
 
         '<rect x="88" y="229" width="16" height="14" rx="3" fill="' + cCanvas + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.1"/>' +
         (isDirect
@@ -4712,14 +4702,14 @@ html[data-theme="dark"] .darkroom-chamber {
             '<circle cx="96" cy="258" r="6.2" fill="' + cDirect + '" fill-opacity="0.20"/>' +
             '<circle cx="96" cy="258" r="3" fill="' + cDirect + '"/>' +
             '<rect x="34" y="276" width="124" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cDirect + '" stroke-width="1.1"/>' +
-            '<text x="96" y="289.8" text-anchor="middle" fill="' + cDirect + '" font-family="var(--font-mono)" font-size="8.6" font-weight="700">' + esc(zh ? '直连 TLS · 零中转' : 'TLS DIRECT') + '</text>'
+            '<text class="tm" x="96" y="289.8" text-anchor="middle" fill="' + cDirect + '" font-size="8.6" font-weight="700">' + esc(zh ? '直连 TLS · 零中转' : 'TLS DIRECT') + '</text>'
           : '<line x1="96" y1="212" x2="96" y2="266" stroke="' + cDormant + '" stroke-width="1.2"/>' +
             '<line x1="96" y1="292" x2="96" y2="328" stroke="' + cDormant + '" stroke-width="1.2" stroke-dasharray="3 4"/>' +
             '<line x1="96" y1="266" x2="80" y2="287" stroke="' + cMuted + '" stroke-width="1.8" stroke-linecap="round"/>' +
             '<circle cx="96" cy="266" r="3" fill="' + cCanvas + '" stroke="' + cMuted + '" stroke-width="1.3"/>' +
             '<circle cx="96" cy="292" r="3" fill="' + cCanvas + '" stroke="' + cDormant + '" stroke-width="1.3"/>' +
             '<rect x="44" y="300" width="104" height="19" rx="9.5" fill="' + cCanvas + '" stroke="' + cRule + '" stroke-width="0.9"/>' +
-            '<text x="96" y="312.6" text-anchor="middle" fill="' + cMuted + '" font-family="var(--font-mono)" font-size="8.2" font-weight="600">' + esc(zh ? '不经模型端' : 'BYPASSED') + '</text>') +
+            '<text class="tm" x="96" y="312.6" text-anchor="middle" fill="' + cMuted + '" font-size="8.2" font-weight="600">' + esc(zh ? '不经模型端' : 'BYPASSED') + '</text>') +
 
         '<rect x="256" y="229" width="16" height="14" rx="3" fill="' + cCanvas + '" stroke="' + (isBeta ? cLocal : cDanger) + '" stroke-width="1.1"/>' +
         (isBeta
@@ -4728,7 +4718,7 @@ html[data-theme="dark"] .darkroom-chamber {
             '<circle cx="264" cy="258" r="6.2" fill="' + cLocal + '" fill-opacity="0.20"/>' +
             '<circle cx="264" cy="258" r="3" fill="' + cLocal + '"/>' +
             '<rect x="202" y="276" width="124" height="21" rx="10.5" fill="' + cCanvas + '" stroke="' + cLocal + '" stroke-width="1.1"/>' +
-            '<text x="264" y="289.8" text-anchor="middle" fill="' + cLocal + '" font-family="var(--font-mono)" font-size="8.6" font-weight="700">' + esc(zh ? '仅激活码 + 租约' : 'MINIMAL LEASE') + '</text>'
+            '<text class="tm" x="264" y="289.8" text-anchor="middle" fill="' + cLocal + '" font-size="8.6" font-weight="700">' + esc(zh ? '仅激活码 + 租约' : 'MINIMAL LEASE') + '</text>'
           : '<line x1="264" y1="212" x2="264" y2="264" stroke="' + cDanger + '" stroke-opacity="0.52" stroke-width="1.4"/>' +
             '<line x1="264" y1="292" x2="264" y2="328" stroke="' + cDormant + '" stroke-width="1.2" stroke-dasharray="3 4"/>' +
             '<line x1="264" y1="264" x2="282" y2="286" stroke="' + cDanger + '" stroke-width="2.1" stroke-linecap="round"/>' +
@@ -4736,7 +4726,7 @@ html[data-theme="dark"] .darkroom-chamber {
             '<circle cx="264" cy="264" r="3.3" fill="' + cCanvas + '" stroke="' + cDanger + '" stroke-width="1.5"/>' +
             '<circle cx="264" cy="292" r="3.3" fill="' + cCanvas + '" stroke="' + cDormant + '" stroke-width="1.4"/>' +
             '<rect x="208" y="300" width="112" height="20" rx="10" fill="' + cCanvas + '" stroke="' + cDanger + '" stroke-width="1.1"/>' +
-            '<text x="264" y="313.2" text-anchor="middle" fill="' + cDanger + '" font-family="var(--font-mono)" font-size="8.4" font-weight="700">BLOCKED · 0 B</text>') +
+            '<text class="tm" x="264" y="313.2" text-anchor="middle" fill="' + cDanger + '" font-size="8.4" font-weight="700">BLOCKED · 0 B</text>') +
 
         '<circle cx="96" cy="212" r="3.4" fill="' + cModFill + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.5"/>' +
         '<circle cx="264" cy="212" r="3.4" fill="' + cModFill + '" stroke="' + (isBeta ? cLocal : cDanger) + '" stroke-width="1.5"/>' +
@@ -4744,25 +4734,24 @@ html[data-theme="dark"] .darkroom-chamber {
         '<g opacity="' + (isDirect ? '1' : '0.72') + '">' +
           '<rect x="20" y="328" width="152" height="94" rx="9" fill="' + (isDirect ? cModFill : cModMuted) + '" stroke="' + (isDirect ? cDirect : cRule) + '" stroke-opacity="' + (isDirect ? '0.6' : '1') + '" stroke-width="1"/>' +
           (isDirect ? '<rect x="20" y="340" width="3" height="70" rx="1.5" fill="' + cDirect + '"/>' : '') +
-          '<text x="32" y="348" fill="' + (isDirect ? cDirect : '#929CB0') + '" font-family="var(--font-mono)" font-size="8" font-weight="600">03 · DIRECT TLS</text>' +
-          '<text x="32" y="370" fill="' + (isDirect ? cInk : '#C4CBD9') + '" font-family="var(--font-sans)" font-size="12" font-weight="700">' + esc(n3TitleMob) + '</text>' +
-          '<text x="32" y="389" fill="' + (isDirect ? cMuted : '#8E97AB') + '" font-family="var(--font-sans)" font-size="9.5">Google / OpenAI</text>' +
-          '<text x="32" y="405" fill="' + (isDirect ? cMuted : '#828B9F') + '" font-family="var(--font-sans)" font-size="9.5">' + esc(zh ? '或自定义兼容端点' : 'or Custom Endpoint') + '</text>' +
+          '<text class="tm" x="32" y="348" fill="' + (isDirect ? cDirect : '#929CB0') + '" font-size="8" font-weight="600">03 · DIRECT TLS</text>' +
+          '<text class="ts" x="32" y="370" fill="' + (isDirect ? cInk : '#C4CBD9') + '" font-size="12" font-weight="700">' + esc(n3TitleMob) + '</text>' +
+          '<text class="ts" x="32" y="389" fill="' + (isDirect ? cMuted : '#8E97AB') + '" font-size="9.5">Google / OpenAI</text>' +
+          '<text class="ts" x="32" y="405" fill="' + (isDirect ? cMuted : '#828B9F') + '" font-size="9.5">' + esc(zh ? '或自定义兼容端点' : 'or Custom Endpoint') + '</text>' +
           '<circle cx="96" cy="328" r="3.4" fill="' + cModFill + '" stroke="' + (isDirect ? cDirect : cDormant) + '" stroke-width="1.5"/>' +
         '</g>' +
 
         '<g opacity="' + (isBeta ? '1' : '0.88') + '">' +
           '<rect x="188" y="328" width="152" height="94" rx="9" fill="' + (isBeta ? cModFill : cModMuted) + '" stroke="' + (isBeta ? cLocal : cRule) + '" stroke-opacity="' + (isBeta ? '0.65' : '1') + '" ' + (isBeta ? 'stroke-width="1"' : 'stroke-width="1" stroke-dasharray="4 4"') + '/>' +
           (isBeta ? '<rect x="188" y="340" width="3" height="70" rx="1.5" fill="' + cLocal + '"/>' : '') +
-          '<text x="200" y="348" fill="' + (isBeta ? cLocal : cDanger) + '" font-family="var(--font-mono)" font-size="8" font-weight="600">' + (isBeta ? '04 · MINIMAL LEASE' : '04 · ZERO RELAY') + '</text>' +
-          '<text x="200" y="370" fill="' + (isBeta ? cInk : '#CFD5E2') + '" font-family="var(--font-sans)" font-size="12" font-weight="700">' + esc(n4Title) + '</text>' +
-          '<text x="200" y="389" fill="' + (isBeta ? cMuted : '#96A0B4') + '" font-family="var(--font-sans)" font-size="9.5">' + esc(isBeta ? (zh ? '仅核验激活码' : 'Code & Lease') : (zh ? '0 B 物理断路' : '0 B Air-Gap')) + '</text>' +
-          '<text x="200" y="405" fill="' + (isBeta ? cMuted : '#848EA3') + '" font-family="var(--font-sans)" font-size="9.5">' + esc(isBeta ? (zh ? '零业务数据上传' : 'Zero User Data') : (zh ? '绝不经作者中转' : 'Never Reached')) + '</text>' +
+          '<text class="tm" x="200" y="348" fill="' + (isBeta ? cLocal : cDanger) + '" font-size="8" font-weight="600">' + (isBeta ? '04 · MINIMAL LEASE' : '04 · ZERO RELAY') + '</text>' +
+          '<text class="ts" x="200" y="370" fill="' + (isBeta ? cInk : '#CFD5E2') + '" font-size="12" font-weight="700">' + esc(n4Title) + '</text>' +
+          '<text class="ts" x="200" y="389" fill="' + (isBeta ? cMuted : '#96A0B4') + '" font-size="9.5">' + esc(isBeta ? (zh ? '仅核验激活码' : 'Code & Lease') : (zh ? '0 B 物理断路' : '0 B Air-Gap')) + '</text>' +
+          '<text class="ts" x="200" y="405" fill="' + (isBeta ? cMuted : '#848EA3') + '" font-size="9.5">' + esc(isBeta ? (zh ? '零业务数据上传' : 'Zero User Data') : (zh ? '绝不经作者中转' : 'Never Reached')) + '</text>' +
           '<circle cx="264" cy="328" r="3.4" fill="' + cModFill + '" stroke="' + (isBeta ? cLocal : cDormant) + '" stroke-width="1.5"/>' +
         '</g>' +
-      '</svg>';
-
-    return desktopSvg + mobileSvg;
+      '</svg>'
+    );
   }
 
   function renderPrivacy() {
@@ -5134,7 +5123,6 @@ html[data-theme="dark"] .darkroom-chamber {
   document.getElementById('btn-lang').addEventListener('click', function () {
     state.lang = state.lang === 'zh-CN' ? 'en' : 'zh-CN';
     renderAll();
-    refreshScrollMetrics();
   });
 
   /* Hero Focus & Dual Identity Plaques */
@@ -5202,7 +5190,6 @@ html[data-theme="dark"] .darkroom-chamber {
     state.sel[q] = val;
     renderSelectorTracks();
     renderSelectorOutput();
-    refreshScrollMetrics();
     var newlyFocused = swTracks.querySelector('.tactile-sw[data-q="' + q + '"][data-val="' + val + '"]');
     if (newlyFocused) newlyFocused.focus();
   });
@@ -5229,14 +5216,12 @@ html[data-theme="dark"] .darkroom-chamber {
     state.cmpCat = btn.getAttribute('data-cat');
     renderCompareTabs();
     renderCompareRows();
-    refreshScrollMetrics();
   });
   attachRovingKeys(cmpFilters, '.cmp-tab');
 
   document.getElementById('btn-diff-only').addEventListener('click', function () {
     state.cmpDiffOnly = !state.cmpDiffOnly;
     renderCompareRows();
-    refreshScrollMetrics();
   });
 
   /* Band 6 Privacy Cutaway */
@@ -5253,10 +5238,7 @@ html[data-theme="dark"] .darkroom-chamber {
 
   /* Band 7 Verifier Paste-Checker & Unified Controls */
   var pasteInput = document.getElementById('sha-paste-input');
-  pasteInput.addEventListener('input', function () {
-    evaluatePasteHash();
-    refreshScrollMetrics();
-  });
+  pasteInput.addEventListener('input', evaluatePasteHash);
 
   document.getElementById('btn-try-sample').addEventListener('click', function () {
     var samples = DATA.verifierSamples;
@@ -5264,14 +5246,12 @@ html[data-theme="dark"] .darkroom-chamber {
     state.sampleIdx = (state.sampleIdx + 1) % samples.length;
     pasteInput.value = s.hash;
     evaluatePasteHash();
-    refreshScrollMetrics();
     showToast(fmt(tr('toast.sampleLoaded'), { label: s.label[state.lang] }));
   });
 
   function clearPaste() {
     pasteInput.value = '';
     evaluatePasteHash();
-    refreshScrollMetrics();
     pasteInput.focus();
   }
   document.getElementById('btn-clear-paste').addEventListener('click', clearPaste);
@@ -5309,7 +5289,6 @@ html[data-theme="dark"] .darkroom-chamber {
       if (drawer) drawer.classList.toggle('open', open);
       var lbl = shaTog.querySelector('span');
       if (lbl) lbl.textContent = open ? (state.lang === 'zh-CN' ? '收起' : 'Collapse') : (state.lang === 'zh-CN' ? '展开' : 'Full');
-      setTimeout(refreshScrollMetrics, 260);
       return;
     }
 
@@ -5333,50 +5312,34 @@ html[data-theme="dark"] .darkroom-chamber {
   });
 
   /* ========================================================================
-     GPU-COMPOSITED MONOCHROME SCROLL PROGRESS HAIRLINE + SCROLLSPY
-     (Zero layout reads during scroll!)
+     ZERO-JS SCROLLING: Pure CSS scroll-timeline hairline + Desktop-only ScrollSpy
      ======================================================================== */
-  var headerEl = document.getElementById('site-header');
-  var hairlineEl = document.getElementById('scroll-hairline');
-  var scrollTicking = false;
-  var cachedMaxScroll = 1;
-  var headerScrolled = false;
+  /* Click-only smooth anchor jump (never interferes with manual touch fling) */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    var target = document.querySelector(href);
+    if (!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  });
 
-  function refreshScrollMetrics() {
-    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  }
-
-  function updateScrollUi() {
-    scrollTicking = false;
-    var y = window.scrollY || window.pageYOffset || 0;
-    var isScrolled = y > 12;
-    if (isScrolled !== headerScrolled) {
-      headerScrolled = isScrolled;
-      headerEl.classList.toggle('scrolled', isScrolled);
-    }
-    if (!reducedMotion && hairlineEl) {
-      var prog = Math.max(0, Math.min(1, y / cachedMaxScroll));
-      hairlineEl.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
-    }
-  }
-  window.addEventListener('scroll', function () {
-    if (!scrollTicking) {
-      scrollTicking = true;
-      requestAnimationFrame(updateScrollUi);
-    }
-  }, { passive: true });
-
-  /* IntersectionObserver ScrollSpy */
-  if ('IntersectionObserver' in window) {
+  /* IntersectionObserver ScrollSpy (only active when desktop/tablet top nav is visible) */
+  if ('IntersectionObserver' in window && (!window.matchMedia || window.matchMedia('(min-width: 741px)').matches)) {
     var navLinks = document.querySelectorAll('#top-nav .nav-link[data-spy]');
     var spyIds = ['selector', 'compare', 'privacy', 'verify', 'downloads'];
     var visibleMap = {};
+    var lastActiveSpy = null;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { visibleMap[e.target.id] = e.isIntersecting; });
       var activeId = null;
       for (var i = 0; i < spyIds.length; i++) {
         if (visibleMap[spyIds[i]]) { activeId = spyIds[i]; break; }
       }
+      if (activeId === lastActiveSpy) return;
+      lastActiveSpy = activeId;
       navLinks.forEach(function (a) {
         var on = a.getAttribute('data-spy') === activeId;
         a.classList.toggle('active', on);
@@ -5391,6 +5354,7 @@ html[data-theme="dark"] .darkroom-chamber {
   }
 
   /* Resize Handler */
+  var lastCompact = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
@@ -5398,7 +5362,11 @@ html[data-theme="dark"] .darkroom-chamber {
       resizeContour();
       drawContour();
       positionCmpInkbar();
-      refreshScrollMetrics();
+      var nowCompact = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+      if (nowCompact !== lastCompact) {
+        lastCompact = nowCompact;
+        renderPrivacy();
+      }
     }, 100);
   });
 
@@ -5408,8 +5376,6 @@ html[data-theme="dark"] .darkroom-chamber {
   renderAll();
   resizeContour();
   drawContour();
-  refreshScrollMetrics();
-  updateScrollUi();
 })();
 </script>
 </body>
