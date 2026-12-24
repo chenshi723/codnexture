@@ -2,7 +2,7 @@
 
 [English](quick-start.md) · **简体中文** · [文档导航](README.md) · [首页](../README.md)
 
-本指南介绍如何在 `codnexture.apk` 与 `codnexture-36.apk` 之间选包、核对文件校验和与官方签名证书、免费领取内测激活码、初始化模块化 Linux 工具链，以及日常自动更新方式。
+本指南介绍如何在 `codnexture.apk` 与 `codnexture-36.apk` 之间选包、核对文件校验和与官方签名证书、初始化模块化 Linux 工具链，以及日常自动更新方式。
 
 ---
 
@@ -30,12 +30,9 @@
 | **执行与存储** | 本地 CLI 直接执行的系统兼容性最广 | 通过随包 `exec-shim` 与 glibc 加载器适配 Android 16 W^X 规则；如需访问共享存储，会引导去系统设置授予「所有文件访问」（`MANAGE_EXTERNAL_STORAGE`） |
 | **应用内更新** | 自动追踪 `28` 变体 | 自动追踪 `36` 变体（强制 36 的 ROM 会拦截降级回装 `28`） |
 
-### 官方 `v0.3.7` 安装包校验和与直链
+### 官方安装包下载与校验和
 
-| 安装包 | 字节大小 | 文件 SHA-256 | 官方下载 |
-|---|---|---|---|
-| `codnexture.apk` | `29,462,951` 字节（约 28.1 MB） | `d55ab14117f5251c0d617c9790284ce2b757232719009b8a658fcfdcbc678de9` | [下载 `v0.3.7`](https://github.com/chenshi723/codnexture/releases/download/v0.3.7/codnexture.apk) |
-| `codnexture-36.apk` | `29,462,950` 字节（约 28.1 MB） | `27ddceb2e6d919dd4c2cf82fd0bb6979d6517dd1528178d12a92aa24327121f9` | [下载 `v0.3.7`](https://github.com/chenshi723/codnexture/releases/download/v0.3.7/codnexture-36.apk) |
+请前往 [Releases (最新版)](https://github.com/chenshi723/codnexture/releases/latest) 下载 `codnexture.apk` 或 `codnexture-36.apk` 并对照随附的 `SHA256SUMS.txt` 核验，或前往开源源码仓 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo) 执行 `ENGINE=codex sh scripts/build.sh` 自行编译。
 
 ---
 
@@ -73,10 +70,10 @@
 
 ---
 
-## 4. 免费领码激活与首次配置
+## 4. 首次启动配置（无需激活码）
 
-1. **免费领取激活码**：加入 **QQ 群 `552933101`** 按群公告免费领取。Codnexture 在内测阶段**完全免费、无广告、无付费墙**；启用免费激活码仅用于防止未经授权的二次打包、篡改与倒卖。
-2. **输入激活码**：首次打开应用完成激活。激活过程仅通过 HTTPS 核验激活码与本地租约状态，绝不上传任何代码、对话或密钥（见 [PRIVACY.md](../PRIVACY.md)）。
+1. **直接启动使用**：从开源版（`v0.4.2` 及源码自建版）起，Codnexture 已以 **GNU AGPL-3.0** 全面开源并彻底移除激活码门禁，安装后直接打开即可使用。
+2. **可选匿名日活开关**：可在 **设置 → 通用 → 允许发送匿名日活统计** 随时关闭（关闭瞬间立即删除本地随机 UUID，详见 [PRIVACY.md](../PRIVACY.md)）。
 3. **初始化模块化工具链**：按需选择基础组合或 19 模块完整 Linux 工具包（支持断点续传与固定 SHA-256 校验，详见 [toolchain-and-memory.zh-CN.md](toolchain-and-memory.zh-CN.md)）。
 4. **配置模型接入**：登录 ChatGPT 订阅账号（OAuth / DeviceCode）、填写 OpenAI API Key，或添加自定义 OpenAI 兼容端点。详见 [providers-and-protocols.zh-CN.md](providers-and-protocols.zh-CN.md)。
 
@@ -86,7 +83,8 @@
 
 - **应用内「设置 → 更新」**：从 `chenshi723/codnexture` Releases 自动拉取新版；当 GitHub API 遭遇限流时自动切换至 **Ed25519 签名静态清单**兜底。更新全程强制执行**签名证书锁定**与 **SHA-256 校验**，并自动跟随你当前安装的 `28` 或 `36` 轨道。
 - **Obtainium 追踪**：点击 [Obtainium 一键添加链接](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ha.chi.codnexture%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchenshi723%2Fcodnexture%22%2C%22author%22%3A%22chenshi723%22%2C%22name%22%3A%22Codnexture%22%7D) 追踪发布页。
+- **社区交流**：欢迎加入 **QQ 群 `552933101`** 交流使用技巧与反馈问题。
 
 <p align="center">
-  <img src="assets/codnexture-beta-card.png" alt="Codnexture v0.3.7 免费内测特性总览卡" width="400" />
+  <img src="assets/codnexture-beta-card.png" alt="Codnexture 特性总览卡" width="400" />
 </p>

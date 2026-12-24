@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 🎁 免费领取内测激活码（QQ 群 552933101）/ Claim Free Beta Code
+  - name: 📦 开源源码仓库（GNU AGPL-3.0 · HachiNeo + Codnexture）/ Open-Source Code Repository
+    url: https://github.com/chenshi723/hachineo
+    about: Codnexture（ENGINE=codex）与 HachiNeo（ENGINE=agy）同源开源于 chenshi723/hachineo，PR 与源码讨论请前往该仓库。Full GNU AGPL-3.0 source code & PRs live at chenshi723/hachineo.
+  - name: 💬 用户交流群（QQ 群 552933101）/ Community QQ Group
     url: https://github.com/chenshi723/codnexture#安装与选包
-    about: 内测激活码完全免费，请加 QQ 群 552933101 领取，请勿在 Issues 中申请激活码。Free beta activation codes are issued in QQ Group 552933101 — please do not open an Issue for codes.
+    about: Codnexture 已全面开源，不再需要激活码；欢迎加入 QQ 群 552933101 日常交流与答疑。Codnexture is now open source with no activation code needed; join QQ Group 552933101 for community chat.
   - name: 🛡️ 安全与隐私漏洞保密报告 / Security Vulnerability Report
     url: https://github.com/chenshi723/codnexture/security/advisories/new
     about: 安全漏洞请通过 GitHub Security Advisories 保密提交，勿公开发布。Please report security issues confidentially via Security Advisories.

@@ -1,13 +1,13 @@
 ---
 name: 🐛 问题反馈 / Bug Report
-about: 反馈崩溃、界面异常、协议兼容或工具链问题（领取激活码请勿提 Issue，直接进 QQ 群 552933101）
+about: 反馈崩溃、界面异常、协议兼容或工具链问题（提交源码 PR 请前往 chenshi723/hachineo）
 title: "[Bug] "
 labels: bug
 assignees: ""
 ---
 
-> ⚠️ **提示 / Note**：本模板仅用于反馈软件 Bug。如需**免费领取内测激活码**或处理换机解绑，请加入 **QQ 群 `552933101`**，请勿在此提交激活码申请。
-> 提交日志或截图前，请务必确认已移除个人 API Key、OAuth 令牌和敏感信息！
+> ⚠️ **提示 / Note**：提交日志或截图前，请务必确认已移除个人 API Key、OAuth 令牌和敏感信息！
+> Codnexture 已以 GNU AGPL-3.0 同源开源于 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)，欢迎提交 PR 或加入交流 **QQ 群 `552933101`**。
 
 ### 1. 设备与环境信息 / Environment
 - **设备型号与系统 ROM / Device & ROM**（例：Xiaomi 15 / HyperOS 3 / Android 16）：

@@ -23,7 +23,7 @@ What happens next:
 
 ## Supported versions
 
-Only the latest release (`v0.3.7`) is supported. Fixes are not backported to older beta builds.
+Only the latest release is supported. Fixes are not backported to older builds.
 
 ## What counts
 
@@ -42,7 +42,7 @@ Not in scope: anything that already requires running arbitrary code as the app (
 
 ## What protects you, and when it stops
 
-Codnexture has no relay server for your engineering data. It never relays, stores, or sees your conversations, code, or model keys; inference traffic goes directly from your device to OpenAI or your configured compatible endpoint. Beta activation checks only verify your free activation code and local lease status. What can be protected depends on the state of the phone:
+Codnexture has no relay server for your engineering data. It never relays, stores, or sees your conversations, code, or model keys; inference traffic goes directly from your device to OpenAI or your configured compatible endpoint. The optional anonymous daily active counter (opt-out in Settings) transmits only a local random UUID, app version, and Android API level with zero IP storage; full client and server source are open under GNU AGPL-3.0 at [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo). What can be protected depends on the state of the phone:
 
 **Ordinary phone, Shizuku only granted to apps you trust.** All of the following hold:
 
@@ -95,7 +95,7 @@ Testing tip: use a spare install or test workspace, never production repositorie
 
 ## 支持的版本
 
-仅支持最新公开发布版本（`v0.3.7`），不向旧测试版本回溯补丁。
+仅支持最新公开发布版本，不向旧版本回溯补丁。
 
 ## 哪些算安全问题
 
@@ -114,7 +114,7 @@ Codnexture 在手机上运行基于 [`chenshi723/codex-android-16k`](https://git
 
 ## 什么情况下哪些防线还成立
 
-Codnexture 不设业务中转服务器，不中转、不保存也看不到你的对话、代码或模型密钥，推理流量由设备直连 OpenAI 或你配置的兼容端点。内测激活仅核验免费激活码与本地租约状态。因此实际防线取决于设备状态：
+Codnexture 不设业务中转服务器，不中转、不保存也看不到你的对话、代码或模型密钥，推理流量由设备直连 OpenAI 或你配置的兼容端点。可选的零隐私匿名日活计数（设置可随时关闭）仅发送本地随机 UUID、版本号与 Android API 等级且服务端不存 IP，客户端与服务端完整源码已以 GNU AGPL-3.0 开源于 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)。因此实际防线取决于设备状态：
 
 **手机未 Root，且 Shizuku 仅授权给可信应用。** 以下防线均成立：
 

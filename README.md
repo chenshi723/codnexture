@@ -1,6 +1,6 @@
 # Codnexture <img src="assets/icon.png" width="40" align="absmiddle" alt="Codnexture icon" />
 
-**简体中文** · [English](README.en.md) · [文档导航](docs/README.md) · [双旗舰交互官网](https://chenshi723.github.io/codnexture/) · [隐私说明](PRIVACY.md) · [安全策略](SECURITY.md#中文) · [Releases](https://github.com/chenshi723/codnexture/releases) · [Issues](https://github.com/chenshi723/codnexture/issues)
+**简体中文** · [English](README.en.md) · [开源源码 (`chenshi723/hachineo`)](https://github.com/chenshi723/hachineo) · [文档导航](docs/README.md) · [双旗舰交互官网](https://chenshi723.github.io/codnexture/) · [隐私说明](PRIVACY.md) · [安全策略](SECURITY.md#中文) · [Releases](https://github.com/chenshi723/codnexture/releases) · [Issues](https://github.com/chenshi723/codnexture/issues)
 
 **面向 Android 8.0+ arm64 的免 Root 纯原生本地 AI 编程工作站：内置官方 OpenAI Codex（`codex-app-server` 16KB 页对齐内核）+ 本机 329+ Termux/Linux 工具链 + 原生 Responses / 无损 Chat Completions 双协议兼容 + Shizuku / DroidHand 设备协作 + Android 16+ 原生工作岛——把真正流畅、低噪、数据留在本机的旗舰级 Codex 开发体验装进手机与平板。**
 
@@ -8,8 +8,8 @@
 [![Downloads](https://img.shields.io/github/downloads/chenshi723/codnexture/total?color=38bdf8)](https://github.com/chenshi723/codnexture/releases)
 ![Android 8.0+ arm64](https://img.shields.io/badge/Android-8.0%2B_arm64-3ddc84)
 [![Obtainium](https://img.shields.io/badge/Obtainium-Track_Updates-7A6AF5)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ha.chi.codnexture%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchenshi723%2Fcodnexture%22%2C%22author%22%3A%22chenshi723%22%2C%22name%22%3A%22Codnexture%22%7D)
-[![免费内测](https://img.shields.io/badge/%E5%85%8D%E8%B4%B9%E5%86%85%E6%B5%8B-QQ_552933101-f97316)](#安装与选包)
-[![License](https://img.shields.io/badge/%E5%85%8D%E8%B4%B9%E5%86%85%E6%B5%8B-Proprietary_%2B_Apache--2.0_%2F_LGPL-64748b)](LICENSE)
+[![Source](https://img.shields.io/badge/Source-chenshi723%2Fhachineo-16a34a)](https://github.com/chenshi723/hachineo)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 
 <p align="center">
   <a href="https://github.com/chenshi723/codnexture/releases/latest"><b>下载安装包</b></a>
@@ -23,9 +23,9 @@
 </p>
 
 > [!IMPORTANT]
-> **免费内测说明**：Codnexture 当前处于**免费内测**阶段，不收费、无广告、无内购。请加入 **QQ 群 `552933101`** 免费领取激活码。启用免费激活码**仅用于防止未经授权的二次打包、篡改与倒卖，并让早期内测反馈可控**，绝非收费门槛。
+> **GNU AGPL-3.0 全面开源（无需激活码）**：Codnexture 已正式结束闭源内测，以 **GNU AGPL-3.0** 协议与姐妹工作站 HachiNeo 同源全面开源！完整源码统一托管于 [**`chenshi723/hachineo`**](https://github.com/chenshi723/hachineo)（使用 `ENGINE=codex sh scripts/build.sh` 构建），从 `v0.4.2` 起彻底移除内测激活门禁，下载即用、无广告、无收费墙。本仓库（`chenshi723/codnexture`）继续负责 Codnexture 的官方 Releases、签名更新清单、文档中心与问题反馈；日常交流欢迎加入 **QQ 群 `552933101`**。
 >
-> **核心隐私承诺**：你的所有对话内容、项目代码、本机文件、OAuth 凭据与 API Key 均**严格留在你的手机本地**，由设备直连官方 OpenAI 或你自行配置的兼容端点——**零聊天、零代码、零密钥经过作者服务器中转**。激活校验仅核验激活码与租约状态，完整出站清单与官方签名指纹核验方式见 [PRIVACY.md](PRIVACY.md) 与 [SECURITY.md](SECURITY.md#中文)。
+> **核心隐私承诺**：你的所有对话内容、项目代码、本机文件、OAuth 凭据与 API Key 均**严格留在你的手机本地**，由设备直连官方 OpenAI 或你自行配置的兼容端点——**零聊天、零代码、零密钥经过作者服务器中转**。开源版仅内置一项可随时关闭的**零隐私匿名日活计数**（仅传应用本地随机 UUID、版本号与 Android API 等级，每天最多 1 次，可在「设置 → 通用」一键关闭并清除本地 ID，服务端不存 IP；客户端与服务端源码均在 `chenshi723/hachineo` 公开可审计）。详见 [PRIVACY.md](PRIVACY.md) 与 [SECURITY.md](SECURITY.md#中文)。
 
 <p align="center">
   <img src="assets/hero.jpg" alt="Codnexture 纯原生安卓 OpenAI Codex 开发工作站四大核心优势" width="760" />
@@ -82,20 +82,22 @@ Codnexture（`ha.chi.codnexture`）与姐妹工作站 [**HachiNeo**](https://git
   <img alt="Codnexture targetSdk 28 与 targetSdk 36 选包决策图" src="docs/assets/apk-selector-light.svg" width="100%" />
 </picture>
 
-| 安装包 (`v0.3.7`) | Target SDK | SHA-256 校验和 | 适用设备与推荐场景 |
-|---|---|---|---|
-| [`codnexture.apk`](https://github.com/chenshi723/codnexture/releases/download/v0.3.7/codnexture.apk) | `targetSdk 28` | `d55ab14117f5251c0d617c9790284ce2b757232719009b8a658fcfdcbc678de9` | **默认推荐**。适用于 Android 8.0–13 及绝大多数机型，兼容更多本地命令行工具直接执行场景。 |
-| [`codnexture-36.apk`](https://github.com/chenshi723/codnexture/releases/download/v0.3.7/codnexture-36.apk) | `targetSdk 36` | `27ddceb2e6d919dd4c2cf82fd0bb6979d6517dd1528178d12a92aa24327121f9` | 适用于严格限制低 `targetSdk` 安装的系统（部分 Android 14–17 严格管控机型或系统提示不兼容时选用），功能完全一致。 |
+| 安装包 | Target SDK | 适用设备与推荐场景 |
+|---|---|---|
+| [`codnexture.apk`](https://github.com/chenshi723/codnexture/releases/latest) | `targetSdk 28` | **默认推荐**。适用于 Android 8.0–13 及绝大多数机型，兼容更多本地命令行工具直接执行场景。 |
+| [`codnexture-36.apk`](https://github.com/chenshi723/codnexture/releases/latest) | `targetSdk 36` | 适用于严格限制低 `targetSdk` 安装的系统（部分 Android 14–17 严格管控机型或系统提示不兼容时选用），功能完全一致。 |
+
+> 每个官方 Release 均附带完整 `SHA256SUMS.txt` 与签名更新清单，下载前请按 [PRIVACY.md](PRIVACY.md) 核对 SHA-256 与官方签名证书指纹 `851cb71c65975e230b315f64c3f536841009b781fc4556375a3af25f15530fe6`。
 
 ### 快速上手
 
-1. **下载与验签**：前往 [Releases (`v0.3.7`)](https://github.com/chenshi723/codnexture/releases/latest) 下载 `codnexture.apk`（若系统拦截低目标版本安装，改装 `codnexture-36.apk`），并按 [PRIVACY.md](PRIVACY.md) 核对签名证书指纹 `851cb71c65975e230b315f64c3f536841009b781fc4556375a3af25f15530fe6`。
-2. **免费领码激活**：加入 **QQ 群 `552933101`** 免费领取内测激活码，打开 App 完成激活与模块化工具链按需安装。
+1. **下载与验签**：前往 [Releases (最新版)](https://github.com/chenshi723/codnexture/releases/latest) 下载 `codnexture.apk`（若系统拦截低目标版本安装，改装 `codnexture-36.apk`），或从开源仓库 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo) 执行 `ENGINE=codex sh scripts/build.sh` 自行编译。
+2. **开箱即用（无需激活码）**：从开源版（`v0.4.2` 及源码自建版）起已彻底移除激活门禁，打开 App 直接按需选择模块化 Linux 工具链即可完成初始化。
 3. **配置模型接入**：按需登录 ChatGPT 账号、填写 OpenAI API Key，或添加自定义兼容端点（原生支持 Responses 与无损 Chat Completions）。
 4. **后续一键自动更新**：安装后日常升级直接在 App 内「**设置 → 更新**」一键更新（保留所有数据与工具链，自动校验官方签名证书与 SHA-256，支持 Ed25519 签名静态清单兜底），也可添加到 [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ha.chi.codnexture%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchenshi723%2Fcodnexture%22%2C%22author%22%3A%22chenshi723%22%2C%22name%22%3A%22Codnexture%22%7D) 追踪新版。
 
 <p align="center">
-  <img src="docs/assets/codnexture-beta-card.png" alt="Codnexture v0.3.7 免费内测特性总览卡" width="400" />
+  <img src="docs/assets/codnexture-beta-card.png" alt="Codnexture 特性总览卡" width="400" />
 </p>
 
 ## 文档中心与隐私合规
@@ -109,27 +111,28 @@ Codnexture（`ha.chi.codnexture`）与姐妹工作站 [**HachiNeo**](https://git
 
 ## 隐私与安全
 
-我们完全理解：对于一款拥有本地终端与可选设备协作能力的免费闭源 Android 应用，**信任必须建立在清晰边界与可独立核验的事实之上**。
+Codnexture 现已以 **GNU AGPL-3.0** 全面开源，**每一行客户端代码、工具链脚本与匿名统计服务端均接受公开审计**：
 
-- **为什么选择闭源发布**：仅用于保护内测阶段的完整分发秩序，防止未经授权的套皮换名、恶意改包与二次倒卖；应用本体保持免费无广告。
+- **全仓开源可独立复现**：主应用源码托管于 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)（`ENGINE=codex`），零 Gradle 即可直接复现编译；开源同时彻底移除旧内测激活门禁。
 - **严格本机数据边界**：所有聊天记录、代码仓库、本地文件、OAuth 凭据与 API Key 均仅存放在手机应用沙盒目录内（声明 `android:allowBackup="false"`），由本机直连你选择的模型服务商，**绝不经作者服务器中转或采集**。
+- **可随时关闭的零隐私匿名日活**：为统计开源后的日活规模与版本占比，Codnexture 默认每天最多发送 1 次仅含「本地随机 UUID + 版本号 + Android API 等级」的轻量请求；可在 **设置 → 通用 → 允许发送匿名日活统计** 随时一键关闭并立即删除本地 ID。客户端（[`CodexAnonStats.java`](https://github.com/chenshi723/hachineo/blob/main/android/java/ha/chi/neo/CodexAnonStats.java)）与服务端（[`server/codnexture-stats/server.py`](https://github.com/chenshi723/hachineo/blob/main/server/codnexture-stats/server.py)，不存 IP、每日临时盐零点自动销毁）全部开源可审计。
 - **官方签名独立核验**：所有官方 Release 安装包均使用同一签名证书发布（SHA-256 `851cb71c65975e230b315f64c3f536841009b781fc4556375a3af25f15530fe6`），完整数据流清单与验签命令见 **[PRIVACY.md](PRIVACY.md)**；安全策略与私密漏洞报告见 **[SECURITY.md](SECURITY.md#中文)**。
-- **开源基础组件与同源透明支撑**：
+- **开源源码与同源基础组件**：
+  - [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)：HachiNeo 与 Codnexture 的统一 **GNU AGPL-3.0** 开源源码仓，完整保留 Apache-2.0 历史基线（`LICENSE-APACHE-2.0` / `NOTICE`）与 7 个 Lean 4.36.0 形式化安全模型（304 条公开定理）。
   - [`chenshi723/codex-android-16k`](https://github.com/chenshi723/codex-android-16k)：公开可审计的 Android 16KB 页对齐静态 Codex 编译脚本、4 项安卓适配补丁（Apache-2.0）与构建校验和。
-  - [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)：同作者姐妹**免费闭源** Antigravity 编程工作站，保留完整的 Apache-2.0 历史基线（`LICENSE-APACHE-2.0` / `NOTICE`），并在其公开仓库的 `README.md`、`SECURITY.md` 与 `docs/` 中完整公开同源工程架构文档与 7 个 Lean 4.36.0 形式化安全模型索引（304 条公开定理）。
 
 ## 常见问题
 
 <details>
-<summary><b>1. 内测激活码怎么领？需要收费吗？</b></summary>
+<summary><b>1. 还需要领取内测激活码吗？</b></summary>
 
-**完全免费，不收费。** 加入 **QQ 群 `552933101`** 按群内说明领取即可。设置免费激活码只是为了防止盗版二次打包倒卖，并让早期内测问题能被及时跟进修复。
+**不再需要！** Codnexture 已正式以 **GNU AGPL-3.0** 全面开源，从 `v0.4.2`（及开源仓库自建版本）起彻底移除了激活码门禁，下载安装即可直接使用，永久免费无广告。欢迎继续加入 **QQ 群 `552933101`** 交流使用心得与反馈问题。
 </details>
 
 <details>
 <summary><b>2. 换手机、刷机或重装了怎么办？</b></summary>
 
-正常的换机或重装迁移不会影响使用；如果遇到激活状态需要解绑或协助，直接在 QQ 群 `552933101` 联系管理员处理即可。
+已无任何设备激活绑定，换机直接安装即可使用；可通过应用内**端到端加密私有备份**或会话 zip 导出/导入平滑迁移本地数据。
 </details>
 
 <details>
@@ -145,27 +148,28 @@ Codnexture（`ha.chi.codnexture`）与姐妹工作站 [**HachiNeo**](https://git
 </details>
 
 <details>
-<summary><b>5. 闭源版本会不会上传我的 API Key、聊天记录或本地代码？</b></summary>
+<summary><b>5. 会不会上传我的 API Key、聊天记录或本地代码？</b></summary>
 
-**绝对不会。** 你的提示词、代码、文件、OAuth 凭据与 API Key 只留在设备本地，直连官方 OpenAI 或你填写的兼容端点，不经过作者服务器；激活服务仅检查激活码与租约有效性。详细网络出站表与签名核验方法请见 [PRIVACY.md](PRIVACY.md)。
+**绝对不会，且全部源码已在 `chenshi723/hachineo` 开源可逐行审查。** 你的提示词、代码、文件、OAuth 凭据与 API Key 只留在设备本地，直连官方 OpenAI 或你填写的兼容端点，不经过作者服务器；可选的匿名日活仅传本地随机 UUID、版本号与 Android API 等级，服务端不存 IP，且随时可在设置中一键关闭。详见 [PRIVACY.md](PRIVACY.md)。
 </details>
 
 <details>
-<summary><b>6. 发现 Bug 或想提功能建议去哪里？</b></summary>
+<summary><b>6. 发现 Bug、想提建议或提交 PR 去哪里？</b></summary>
 
-请优先前往 [GitHub Issues](https://github.com/chenshi723/codnexture/issues) 按模板提交（请勿粘贴个人 API Key 或凭据）；日常交流与领取激活码请直接加 **QQ 群 `552933101`**（请勿在 Issues 中申请激活码）。
+使用问题与建议请前往本仓库 [GitHub Issues](https://github.com/chenshi723/codnexture/issues)（请勿粘贴个人 API Key 或凭据）；源码审阅与 Pull Request 请提交至统一开源源码仓 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)；日常交流欢迎加入 **QQ 群 `552933101`**。
 </details>
 
 ## 许可与开源组件声明
 
-- **免费内测闭源许可（[LICENSE](LICENSE)）**：Codnexture 当前在闭源免费内测阶段分发（零广告、零遥测），主应用程序二进制与视觉资源采用专有许可（All Rights Reserved），仅通过 `chenshi723/codnexture` Releases 发布。
+- **GNU AGPL-3.0 开源许可（[LICENSE](LICENSE)）**：Codnexture 与 HachiNeo 统一以 **GNU Affero General Public License v3.0（AGPL-3.0）** 在 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo) 开源发布，同时完整保留历史 Apache-2.0 基线（[LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) / [NOTICE](NOTICE)）。
 - **核心开源与可审计组件**：
+  - [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)（**GNU AGPL-3.0**）：双引擎完整 Android 客户端、本地网关、Lean 4 形式化模型与匿名日活服务端源码。
   - [`chenshi723/codex-android-16k`](https://github.com/chenshi723/codex-android-16k)（**Apache-2.0**）：16KB 页对齐静态 Android Codex 构建脚本与 4 项补丁。
   - **OpenAI Codex CLI**（`codex` / `codex-app-server`，**Apache-2.0**）。
-  - **第三方组件**：Termux 模块化 Linux 包（MIT / BSD / Apache-2.0 / GPL / LGPL）、AndroidX（Apache-2.0）、Shizuku API（Apache-2.0）、Mozilla `pdf.js`（Apache-2.0）、Eruda（MIT）、GNU C Library 动态加载器（LGPL-2.1-or-later）与 7-Zip（LGPL-2.1-or-later / BSD）。
+  - **第三方组件**：Termux 模块化 Linux 包（MIT / BSD / Apache-2.0 / GPL / LGPL）、AndroidX（Apache-2.0）、Shizuku API（MIT）、Mozilla `pdf.js`（Apache-2.0）、Eruda（MIT）、GNU C Library 动态加载器（LGPL-2.1-or-later）与 7-Zip（LGPL-2.1-or-later / BSD）。
 
 ## 免责声明
 
-- Codnexture 是独立开发的第三方 Android 客户端项目，与 **OpenAI** 无任何隶属、赞助或官方合作关系。
+- Codnexture 是独立开发的第三方开源 Android 客户端项目，与 **OpenAI** 无任何隶属、赞助或官方合作关系。
 - 本项目不提供、不代付、不转售任何模型账号或 API 额度；用户需自行准备合法的官方账号、API Key 或合规的自定义兼容端点，并遵守对应服务商的使用条款与法律法规。
-- 本仓库仅用于官方二进制发布、更新托管、文档、隐私说明与问题反馈，软件使用条款见 [LICENSE](LICENSE)。
+- 本仓库（`chenshi723/codnexture`）托管官方 Releases、签名更新清单、文档中心与问题反馈，完整源码位于 [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)，开源许可条款见 [LICENSE](LICENSE)。

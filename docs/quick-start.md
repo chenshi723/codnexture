@@ -2,7 +2,7 @@
 
 **English** · [简体中文](quick-start.zh-CN.md) · [Docs Hub](README.md) · [Home](../README.en.md)
 
-This guide covers choosing between `codnexture.apk` and `codnexture-36.apk`, verifying official checksums and signing certificates, claiming your free beta code, installing the modular Linux toolchain, and keeping Codnexture updated.
+This guide covers choosing between `codnexture.apk` and `codnexture-36.apk`, verifying official checksums and signing certificates, installing the modular Linux toolchain, and keeping Codnexture updated.
 
 ---
 
@@ -30,12 +30,9 @@ This guide covers choosing between `codnexture.apk` and `codnexture-36.apk`, ver
 | **Execution & Storage** | Broadest compatibility for direct local CLI binary execution | Uses bundled `exec-shim` + glibc loader under Android 16 W^X rules; requests **All files access** (`MANAGE_EXTERNAL_STORAGE`) via system settings if shared storage access is needed |
 | **In-App Updates** | Automatically tracks the `28` variant | Automatically tracks the `36` variant (strict ROMs block downgrading back to `28`) |
 
-### Official `v0.3.7` Release Checksums & Download URLs
+### Official Release Downloads & Checksums
 
-| Asset | Size | File SHA-256 | Official Download |
-|---|---|---|---|
-| `codnexture.apk` | `29,462,951` bytes (~28.1 MB) | `d55ab14117f5251c0d617c9790284ce2b757232719009b8a658fcfdcbc678de9` | [Download `v0.3.7`](https://github.com/chenshi723/codnexture/releases/download/v0.3.7/codnexture.apk) |
-| `codnexture-36.apk` | `29,462,950` bytes (~28.1 MB) | `27ddceb2e6d919dd4c2cf82fd0bb6979d6517dd1528178d12a92aa24327121f9` | [Download `v0.3.7`](https://github.com/chenshi723/codnexture/releases/download/v0.3.7/codnexture-36.apk) |
+Download `codnexture.apk` or `codnexture-36.apk` from [Releases (latest)](https://github.com/chenshi723/codnexture/releases/latest) along with its `SHA256SUMS.txt` file, or build directly from source at [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo) (`ENGINE=codex sh scripts/build.sh`).
 
 ---
 
@@ -73,10 +70,10 @@ If the `SHA-256` fingerprint does not match (case- and colon-insensitive), do no
 
 ---
 
-## 4. Free Closed-Beta Activation & First-Run Setup
+## 4. First-Run Setup (No Activation Code Needed)
 
-1. **Claim a free activation code**: Join **QQ Group `552933101`** and follow the pinned group guide. Codnexture is **100% free during closed beta** — no paywall, no ads, no in-app purchases. Activation exists solely to prevent unauthorized repackaging, tampering, and reselling.
-2. **Activate inside Codnexture**: Launch the app and enter your beta code. Activation transmits only the code and local lease status over HTTPS (see [PRIVACY.en.md](../PRIVACY.en.md)).
+1. **Launch directly**: Starting in `v0.4.2` (and source builds from [`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)), Codnexture is fully open-sourced under **GNU AGPL-3.0** with the beta activation gate completely removed — open the app and start right away.
+2. **Optional anonymous DAU setting**: You can toggle **Settings → General → Allow anonymous daily active stats** off at any time (immediately erases the local random UUID; see [PRIVACY.en.md](../PRIVACY.en.md)).
 3. **Install modular Linux toolkits**: Pick the base + CLI + C/C++ starter bundle or the full 19-module toolchain (resumable segmented downloads with pinned SHA-256 checks). See [toolchain-and-memory.md](toolchain-and-memory.md).
 4. **Connect your model provider**: Sign in with ChatGPT (OAuth / DeviceCode), enter an OpenAI API Key, or add custom OpenAI-compatible endpoints. See [providers-and-protocols.md](providers-and-protocols.md).
 
@@ -86,7 +83,8 @@ If the `SHA-256` fingerprint does not match (case- and colon-insensitive), do no
 
 - **In-app Updates**: Open **Settings → Updates**. Updates download directly from `chenshi723/codnexture` Releases and automatically switch to an **Ed25519-signed static release manifest** fallback when GitHub API rate limits occur. Every APK update enforces **signing certificate pinning** and **SHA-256** verification before installation, and automatically matches your installed `28` or `36` track.
 - **Obtainium**: Add Codnexture with one tap via the [Obtainium Tracking Link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ha.chi.codnexture%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fchenshi723%2Fcodnexture%22%2C%22author%22%3A%22chenshi723%22%2C%22name%22%3A%22Codnexture%22%7D).
+- **Community**: Join **QQ Group `552933101`** for tips, troubleshooting, and discussion.
 
 <p align="center">
-  <img src="assets/codnexture-beta-card.png" alt="Codnexture v0.3.7 Free Closed-Beta Overview Card" width="400" />
+  <img src="assets/codnexture-beta-card.png" alt="Codnexture Feature Overview Card" width="400" />
 </p>

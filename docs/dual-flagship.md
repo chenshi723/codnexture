@@ -20,8 +20,9 @@
 | **Supported Providers** | Google OAuth (Free/Pro/Ultra/Enterprise), Gemini API Key, custom Gemini-compatible endpoints (`gemini-custom`) | ChatGPT subscription (OAuth / DeviceCode), OpenAI API Key, multiple custom OpenAI-compatible endpoints |
 | **Protocol Layer** | ACP / Gemini native | Native **Responses API** + built-in local **lossless bidirectional Chat Completions bridge** (18 `ResponseItem` types, `apply_patch`, reasoning traces) |
 | **Signature Specialties** | Up to 16 parallel chats, `/teamwork` & `/boost`, Send-now mid-turn interjection, built-in PDF Toolbox, 7 Lean 4.36.0 models (304 public theorems indexed in `README.md`/`SECURITY.md`) | Native 16KB Android 15–17 compatibility (4 auditable patches), lean ~2K startup instructions for high prompt cache hit rate, dual-protocol bridge |
-| **Shared Foundation** | 144Hz pure-Java zero-WebView-shell UI (`p50 3.67 ms`, 0% jank) · 19 modules / 329 Termux packages · Android 16+ Native Work Island · 3-pane studio + offline Eruda · Shizuku / DroidHand with banking & 2FA hard blocks · Zero telemetry | **100% identical shared native foundation** |
-| **Distribution & Access** | Freeware closed-source (`LICENSE`, preserved Apache-2.0 baseline `LICENSE-APACHE-2.0`/`NOTICE`) · No activation code needed | Free closed beta (`LICENSE`, Apache-2.0 `codex-android-16k` & Codex CLI) · Free activation code in **QQ Group `552933101`** |
+| **Shared Foundation** | 144Hz pure-Java zero-WebView-shell UI (`p50 3.67 ms`, 0% jank) · 19 modules / 329 Termux packages · Android 16+ Native Work Island · 3-pane studio + offline Eruda · Shizuku / DroidHand with banking & 2FA hard blocks | **100% identical shared native foundation** |
+| **Telemetry Boundary** | Strictly **zero first-party telemetry** | Optional opt-out **zero-privacy anonymous DAU** (local random UUID + version + API level, toggle off in Settings, zero IP stored; open-source server) |
+| **Open-Source License & Access** | **GNU AGPL-3.0** (`chenshi723/hachineo`, preserved Apache-2.0 baseline) · No activation code | **GNU AGPL-3.0** (unified source at `chenshi723/hachineo`, `ENGINE=codex`, Apache-2.0 `codex-android-16k` & Codex CLI) · No activation code starting `v0.4.2` |
 | **Community** | GitHub Discussions `#1`/`#2` · QQ Group `1137344968` | GitHub Issues · QQ Group `552933101` |
 
 ---
