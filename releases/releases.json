@@ -1,8 +1,27 @@
 {
  "v": 1,
  "repo": "chenshi723/codnexture",
- "updated": "2027-01-01T03:08:08.201Z",
+ "updated": "2027-01-01T19:09:44.173Z",
  "releases": [
+  {
+   "tag_name": "v0.4.14",
+   "draft": false,
+   "prerelease": false,
+   "assets": [
+    {
+     "name": "codnexture-36.apk",
+     "size": 12938653,
+     "digest": "sha256:fc3372cc5c5f2c6911d3aa222471d94d53a3a3813fa796399808fc7a3f08eb60",
+     "browser_download_url": "https://github.com/chenshi723/codnexture/releases/download/v0.4.14/codnexture-36.apk"
+    },
+    {
+     "name": "codnexture.apk",
+     "size": 12938653,
+     "digest": "sha256:14d94e822848595393c7b15d63e2793d9029d8c7cf10cc2be6df74945b3b9bc1",
+     "browser_download_url": "https://github.com/chenshi723/codnexture/releases/download/v0.4.14/codnexture.apk"
+    }
+   ]
+  },
   {
    "tag_name": "v0.4.13",
    "draft": false,
